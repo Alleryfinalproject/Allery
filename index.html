@@ -150,12 +150,12 @@ footer h2{font-size:20px;margin-bottom:12px}.fine{border-top:1px solid #71685e;p
 
 <script>
 /* =====================================================================
-   1) IMAGES — fill in later. Put a URL or data: URI between the quotes.
-      Empty = a labelled placeholder box is shown on the page.
+   1) IMAGES — fill in later. Put a file path (e.g. "images/img-06.jpg"),
+      a URL or a data: URI between the quotes. Empty = labelled placeholder.
       Open  index.html#/slots  to see the full list of slots.
    ===================================================================== */
 const IMAGES = {
-  "IMG-01":"img-01.jpg", "IMG-02":"", "IMG-03":"", "IMG-04":"", "IMG-05":"",
+  "IMG-01":"images/img-01.jpg", "IMG-02":"", "IMG-03":"", "IMG-04":"", "IMG-05":"",
   "IMG-06":"", "IMG-07":"", "IMG-08":"",
   "IMG-09":"", "IMG-10":"", "IMG-11":"",
   "IMG-12":"", "IMG-13":"", "IMG-14":"",
@@ -243,7 +243,7 @@ const D = {
   how:[[["1. Choose a piece","1. Chọn sản phẩm"],["Bracelet, necklace or keychain. Prices are shown in VND or USD.","Vòng tay, dây chuyền hoặc móc khóa. Giá hiển thị bằng VND hoặc USD."]],
        [["2. Pick finish & wording","2. Chọn màu và nội dung"],["See each finish as a photo, then add short allergy wording where offered.","Xem ảnh từng màu, rồi thêm dòng chữ về dị ứng ngắn gọn nếu sản phẩm cho phép."]],
        [["3. Review your test order","3. Xem lại đơn thử nghiệm"],["Delivery fee, payment method and order ID are shown before you finish.","Phí giao hàng, phương thức thanh toán và mã đơn được hiển thị trước khi hoàn tất."]]],
-  safe:["These conceptual accessories are not a substitute for medical identification, professional advice or emergency care.","Các phụ kiện mang tính ý tưởng này không thay thế thẻ/vòng y tế, tư vấn chuyên môn hoặc cấp cứu."],
+  safe:["These conceptual accessories are not a substitute for medical identification, professional advice, or emergency care.","Các phụ kiện mang tính ý tưởng này không thay thế thẻ/vòng y tế, tư vấn chuyên môn hoặc cấp cứu."],
   featK:["Considered favorites","Được yêu thích"],featT:["Featured products","Sản phẩm nổi bật"],
   exploreK:["Explore ALLERY","Khám phá ALLERY"],collection:["The Collection","Bộ sưu tập"],
   shopIntro:["Conceptual accessories with illustrative student-project prices. Products are not currently sold.","Phụ kiện mang tính ý tưởng với giá minh họa của dự án sinh viên. Sản phẩm hiện chưa được bán."],
@@ -321,7 +321,7 @@ const D = {
 };
 const T = k=>D[k][li()];
 
-/* Products. finishes: [key, swatch colour, image slot]. extra: close-up slots. */
+/* Products. fin: [key, swatch colour, image slot]. extra: close-up slots. */
 const FIN = {gold:["Champagne gold","Vàng champagne"],silver:["Silver","Bạc"],sand:["Sand","Cát"],espresso:["Espresso","Nâu espresso"],ivory:["Ivory","Trắng ngà"]};
 const P = {
   classic:{cat:"bracelets",price:99000,pers:false,
@@ -364,7 +364,7 @@ const IDS = Object.keys(P);
 const CITIES = [["Hà Nội","Hà Nội",20000],["TP. Hồ Chí Minh","TP. Hồ Chí Minh",30000],["Hải Phòng","Hải Phòng",30000],["Đà Nẵng","Đà Nẵng",30000],["Cần Thơ","Cần Thơ",30000],["Huế","Huế",30000],["__other","__other",35000]];
 const cityFee = c=>{const f=CITIES.find(x=>x[0]===c);return f?f[2]:null};
 
-/* Blog posts [title, summary, body] */
+/* Blog posts */
 const BLOG = [
   {img:"IMG-21",t:["Understanding common allergies","Hiểu về các loại dị ứng thường gặp"],
    s:["Allergies can involve foods, medicines, insect stings and environmental triggers.","Dị ứng có thể liên quan đến thực phẩm, thuốc, côn trùng đốt và các tác nhân từ môi trường."],
