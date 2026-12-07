@@ -240,7 +240,7 @@ const SLOTS = {
   "IMG-13":["Keychain · Silver","1:1","1200×1200"],
   "IMG-14":["Silicone Bracelet · White (main + shop card)","1:1","1200×1200"],
   "IMG-15":["Silicone Bracelet · Black","1:1","1200×1200"],
-  "IMG-16":["Silicone Bracelet · Purple","1:1","1200×1200"],
+  "IMG-16":["Silicone Bracelet · Lavender","1:1","1200×1200"],
   "IMG-17":["ABOUT · Our Story main photo","5:4","1200×960"]
 };
 
@@ -389,7 +389,7 @@ const D = {
 const T = k=>D[k][li()];
 
 /* Products. fin: [key, swatch colour, image slot] */
-const FIN = {gold:["Champagne gold","Vàng champagne"],silver:["Silver","Bạc"],white:["White","Trắng"],black:["Black","Đen"],purple:["Purple","Tím"]};
+const FIN = {gold:["Champagne gold","Vàng champagne"],silver:["Silver","Bạc"],white:["White","Trắng"],black:["Black","Đen"],lavender:["Lavender","Tím lavender"]};
 const P = {
   classic:{cat:"bracelets",price:99000,pers:false,
     fin:[["gold","#c9a96e","IMG-06"],["silver","#c8cbd0","IMG-07"]],
@@ -420,11 +420,11 @@ const P = {
     spec:["Concept material: polished metal tag and split ring. Tag about 4 cm long. Finishes: champagne gold or silver. Fixed awareness wording; no custom engraving.","Chất liệu dự kiến: thẻ kim loại đánh bóng và vòng khuyên. Thẻ dài khoảng 4 cm. Màu: vàng champagne hoặc bạc. Nội dung cố định; không khắc tùy chỉnh."],
     care:["Wipe with a soft cloth. Avoid abrasive surfaces to help preserve the finish.","Lau bằng khăn mềm. Tránh bề mặt thô ráp để giữ lớp hoàn thiện."]},
   silicone:{cat:"bracelets",price:89000,pers:false,colorWord:true,
-    fin:[["white","#f6f6f2","IMG-14"],["black","#1f1f1f","IMG-15"],["purple","#7b4fa3","IMG-16"]],
+    fin:[["white","#f6f6f2","IMG-14"],["black","#1f1f1f","IMG-15"],["lavender","#b9a4dd","IMG-16"]],
     name:["Silicone Allergy Alert Bracelet","Vòng tay silicone cảnh báo dị ứng"],
     short:["A comfortable, minimal everyday awareness bracelet.","Vòng tay thoải mái, tối giản dùng hằng ngày."],
     desc:["A flexible, lightweight bracelet concept for casual daily wear, with a simple allergy-awareness message.","Mẫu vòng tay mềm, nhẹ cho trang phục thường ngày, kèm thông điệp nhắc nhở về dị ứng đơn giản."],
-    spec:["Concept material: flexible silicone. Wrist circumference about 18 cm. Colors: white, black or purple. Fixed awareness wording; no custom engraving.","Chất liệu dự kiến: silicone dẻo. Chu vi cổ tay khoảng 18 cm. Màu: trắng, đen hoặc tím. Nội dung cố định; không khắc tùy chỉnh."],
+    spec:["Concept material: flexible silicone. Wrist circumference about 18 cm. Colors: white, black or lavender. Fixed awareness wording; no custom engraving.","Chất liệu dự kiến: silicone dẻo. Chu vi cổ tay khoảng 18 cm. Màu: trắng, đen hoặc tím lavender. Nội dung cố định; không khắc tùy chỉnh."],
     care:["Wash gently with mild soap and water, rinse and let it dry fully. Avoid excessive heat.","Rửa nhẹ bằng xà phòng dịu và nước, xả sạch và để khô hoàn toàn. Tránh nhiệt độ quá cao."]}
 };
 const IDS = Object.keys(P);
@@ -477,7 +477,7 @@ function media(id,alt,cls){
   return `<div class="media ${cls||""}" style="aspect-ratio:${r}">${inner}</div>`;
 }
 const pname = id=>tr(P[id].name);
-const finLabel = k=>tr(FIN[k]);
+const finLabel = k=>FIN[k]?tr(FIN[k]):k;
 const productImages = id=>P[id].fin.map(f=>f[2]);
 function card(id){
   const p=P[id];
