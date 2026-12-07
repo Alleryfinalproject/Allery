@@ -209,19 +209,15 @@ footer h2{font-size:20px;margin-bottom:12px}.fine{border-top:1px solid #71685e;p
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* =====================================================================
-   1) IMAGES — put a file path (e.g. "img-02.jpg"), a URL or a data: URI
-      between the quotes. Empty = a labelled placeholder is shown.
-      Open  index.html#/slots  to see the full list of slots.
-   ===================================================================== */
 const IMAGES = {
-  "IMG-01":"img-01.jpg", "IMG-02":"", "IMG-03":"", "IMG-04":"", "IMG-05":"",
-  "IMG-06":"", "IMG-07":"",
-  "IMG-08":"", "IMG-09":"",
-  "IMG-10":"", "IMG-11":"",
-  "IMG-12":"", "IMG-13":"",
-  "IMG-14":"", "IMG-15":"", "IMG-16":"",
-  "IMG-17":""
+  "IMG-01":"images/img-01.jpg", "IMG-02":"images/img-02.jpg", "IMG-03":"images/img-03.jpg",
+  "IMG-04":"images/img-04.jpg", "IMG-05":"images/img-05.jpg",
+  "IMG-06":"images/img-06.jpg", "IMG-07":"images/img-07.jpg",
+  "IMG-08":"images/img-08.jpg", "IMG-09":"images/img-09.jpg",
+  "IMG-10":"images/img-10.jpg", "IMG-11":"images/img-11.jpg",
+  "IMG-12":"images/img-12.jpg", "IMG-13":"images/img-13.jpg",
+  "IMG-14":"images/img-14.jpg", "IMG-15":"images/img-15.jpg", "IMG-16":"images/img-16.jpg",
+  "IMG-17":"images/img-17.jpg"
 };
 /* id : [role, ratio, recommended size] */
 const SLOTS = {
@@ -472,7 +468,7 @@ const POL = {
    ===================================================================== */
 function media(id,alt,cls){
   const [role,ratio,px]=SLOTS[id]; const r=ratio.replace(":","/"); const src=IMAGES[id];
-  const inner = src ? `<img src="${esc(src)}" alt="${esc(alt||role)}" loading="lazy">`
+   const inner = src ? `<img src="${esc(src)}" alt="${esc(alt||role)}" loading="${id==="IMG-01"?"eager":"lazy"}">`
     : `<div class="ph" role="img" aria-label="${id} – ${esc(role)}"><span class="ph-id">${id}</span><span class="ph-role">${esc(role)}</span><span class="ph-meta">${ratio} · ${px}</span></div>`;
   return `<div class="media ${cls||""}" style="aspect-ratio:${r}">${inner}</div>`;
 }
@@ -746,7 +742,7 @@ V.about=()=>`<section class="sec alt view-anim"><div class="wrap g2"><div><p cla
 <section class="sec"><div class="wrap prose"><h2 style="margin-bottom:20px">${T("storyH")}</h2>${STORY.map(s=>`<p class="muted" style="margin-bottom:18px">${tr(s)}</p>`).join("")}</div></section>
 <section class="sec alt" style="padding-top:56px;padding-bottom:56px"><div class="wrap g3">${[["mission","missionP"],["vision","visionP"],["values","valuesP"]].map(([h,p])=>`<article class="box" style="background:#fff;padding:28px"><h2 style="font-size:24px;margin-bottom:12px">${T(h)}</h2><p>${T(p)}</p></article>`).join("")}</div></section>
 <section class="sec"><div class="wrap"><p class="eyebrow center">${T("resK")}</p><h2 class="center" style="margin-bottom:28px">${T("resT")}</h2>
-  <div class="g3" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><div class="stat"><b>8</b>${T("stat1")}</div><div class="stat"><b>11</b>${T("stat2")}</div><div class="stat"><b>14</b>${T("stat3")}</div><div class="stat"><b>8/14</b>${T("stat4")}</div></div>
+    <div class="g3" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><div class="stat"><b>8</b>${T("stat1")}</div><div class="stat"><b>13</b>${T("stat2")}</div><div class="stat"><b>14</b>${T("stat3")}</div><div class="stat"><b>8/14</b>${T("stat4")}</div></div>
   <p class="prose" style="margin:28px auto 12px">${T("resP")}</p><ul class="ul prose" style="margin:0 auto">${D.changes.map(c=>`<li>${tr(c)}</li>`).join("")}</ul></div></section>
 <section class="wrap" style="padding-bottom:56px"><p style="border-top:1px solid var(--line);padding-top:20px">${T("projNote")}</p></section>`;
 
