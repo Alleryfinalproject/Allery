@@ -22,122 +22,182 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
 .eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:12px;font-weight:700;color:var(--gold);margin-bottom:12px}
 .muted{color:var(--muted)}.center{text-align:center}
 .skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:10px 14px;z-index:100}.skip:focus{left:0}
+
+/* ---------- animations ---------- */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes zoomOut{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.55)}100%{transform:scale(1)}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(.94)}100%{transform:scale(1)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(143,109,60,.55)}70%{box-shadow:0 0 0 14px rgba(143,109,60,0)}100%{box-shadow:0 0 0 0 rgba(143,109,60,0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes grow{from{width:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.view-anim{animation:fadeIn .45s both}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+
 /* header */
-.hdr{position:sticky;top:0;z-index:50;background:var(--ivory);border-bottom:1px solid var(--line)}
+.hdr{position:sticky;top:0;z-index:50;background:var(--ivory);border-bottom:1px solid var(--line);animation:slideDown .6s both}
 .hdr-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
-.logo{font-family:"Fraunces",serif;font-size:32px;font-weight:600;letter-spacing:.16em;text-decoration:none}
+.logo{font-family:"Fraunces",serif;font-size:32px;font-weight:600;letter-spacing:.16em;text-decoration:none;transition:letter-spacing .4s}
+.logo:hover{letter-spacing:.22em}
 .nav{display:none;gap:22px}
-.nav a,.mnav a{text-decoration:none;font-size:13px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;padding:6px 0;border-bottom:2px solid transparent}
-.nav a:hover{color:var(--gold)}.nav a[aria-current=page]{border-color:var(--gold)}
+.nav a,.mnav a{text-decoration:none;font-size:13px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;padding:6px 0;border-bottom:2px solid transparent;transition:color .25s,border-color .25s}
+.nav a:hover{color:var(--gold);border-color:#d9c7a4}.nav a[aria-current=page]{border-color:var(--gold)}
 .tools{display:flex;align-items:center;gap:10px}
 .seg{display:inline-flex;border:1px solid var(--line);background:#fff}
-.seg button{border:0;background:transparent;padding:6px 10px;font-size:12px;font-weight:700;min-height:34px}
+.seg button{border:0;background:transparent;padding:6px 10px;font-size:12px;font-weight:700;min-height:34px;transition:background .25s,color .25s}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
 .cartlink{display:inline-flex;gap:6px;align-items:center;text-decoration:none;font-weight:700;font-size:13px;min-height:40px;padding:0 4px}
 .cartlink b{background:var(--ink);color:#fff;border-radius:99px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:12px}
+.cartlink b.bump{animation:bump .5s}
 .burger{border:1px solid var(--line);background:#fff;width:42px;height:42px;font-size:20px}
 .mnav{display:none;border-top:1px solid var(--line);padding:14px 16px;background:var(--ivory)}
-.mnav.open{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mnav.open{display:grid;grid-template-columns:1fr 1fr;gap:12px;animation:slideDown .3s both}
 @media(min-width:1024px){.nav{display:flex}.burger{display:none}.mnav,.mnav.open{display:none}}
+
 /* media + placeholder */
 .media{position:relative;overflow:hidden;background:#e7ded1;width:100%}
-.media>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:fadeIn .8s both;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .media>img,.coll:hover .media>img{transform:scale(1.07)}
 .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:10px;border:2px dashed #b9ab94;background:repeating-linear-gradient(45deg,#efe8db,#efe8db 12px,#e8dfcf 12px,#e8dfcf 24px);color:#4a4034}
 .ph-id{font-weight:700;font-size:clamp(15px,2.2vw,22px);letter-spacing:.06em}
 .ph-role{font-size:12px;line-height:1.35}.ph-meta{font-size:11px;opacity:.75}
 .media.sm .ph{padding:2px}.media.sm .ph-role,.media.sm .ph-meta{display:none}.media.sm .ph-id{font-size:11px}
+
 /* buttons / fields */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border:1px solid var(--ink);background:transparent;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;text-decoration:none;transition:transform .2s}
-.btn:hover{transform:translateY(-2px)}.btn.dark{background:var(--ink);color:#fff}.btn.full{width:100%}.btn.sm{min-height:40px;padding:8px 16px;font-size:12px}
-.field{width:100%;padding:12px 14px;background:#fff;border:1px solid #bfb4a3;border-radius:0}
-.field:focus{border-color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border:1px solid var(--ink);background:transparent;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;text-decoration:none;transition:transform .25s,background .25s,color .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px #30292022}
+.btn:not(.dark):hover{background:var(--ink);color:#fff}
+.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:#4a3f33}
+.btn.full{width:100%}.btn.sm{min-height:40px;padding:8px 16px;font-size:12px}
+.btn.pop{animation:pop .4s}
+.field{width:100%;padding:12px 14px;background:#fff;border:1px solid #bfb4a3;border-radius:0;transition:border-color .2s,box-shadow .2s}
+.field:focus{border-color:var(--gold);box-shadow:0 0 0 3px #8f6d3c22}
 label.l{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
 .hint{font-size:13px;color:var(--muted);margin-top:6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);background:#fff;padding:9px 16px;font-size:13px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.chip{border:1px solid var(--line);background:#fff;padding:9px 16px;font-size:13px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;transition:background .25s,color .25s,transform .25s}
+.chip:hover{transform:translateY(-2px)}
 .chip[aria-current=true],.chip:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+
 /* hero */
-.hero{display:grid;background:var(--sand)}
+.hero{display:grid;background:var(--sand);overflow:hidden}
 .hero-t{padding:56px 16px;display:flex;flex-direction:column;justify-content:center;max-width:620px;margin-left:auto}
 .hero-t h1{margin:6px 0 18px}
+.hero-t>*{animation:slideUp .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-t>*:nth-child(1){animation-delay:.05s}.hero-t>*:nth-child(2){animation-delay:.18s}.hero-t>*:nth-child(3){animation-delay:.3s}.hero-t>*:nth-child(4){animation-delay:.42s}.hero-t>*:nth-child(5){animation-delay:.54s}.hero-t>*:nth-child(6){animation-delay:.66s}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.pill{border:1px solid #cdbfa9;background:#fff;padding:6px 12px;font-size:13px}
+.pill{border:1px solid #cdbfa9;background:#fff;padding:6px 12px;font-size:13px;animation:float 4.5s ease-in-out infinite}
+.pill:nth-child(2){animation-delay:.6s}.pill:nth-child(3){animation-delay:1.2s}
 @media(min-width:768px){.hero{grid-template-columns:1fr 1fr}.hero-t{padding:90px 48px 90px 32px}.hero .media{height:100%;min-height:560px}}
-.hero .media{aspect-ratio:auto!important;min-height:340px}
+.hero .media{aspect-ratio:auto!important;min-height:340px;animation:fadeIn 1s both}
+.hero .media>img,.hero .ph{animation:zoomOut 1.8s cubic-bezier(.2,.7,.2,1) both}
+
 /* grids */
 .g3{display:grid;gap:24px}.g2{display:grid;gap:32px}
 @media(min-width:640px){.g3{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:960px){.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr;gap:64px;align-items:center}}
-.coll{text-decoration:none;display:block}.coll h3{margin-top:14px}
-.card{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;transition:box-shadow .25s,transform .25s}
-.card:hover{box-shadow:0 16px 36px #392b1a1c;transform:translateY(-3px)}
+.coll{text-decoration:none;display:block}.coll h3{margin-top:14px;transition:color .25s}.coll:hover h3{color:var(--gold)}
+.card{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;transition:box-shadow .3s,transform .3s}
+.card:hover{box-shadow:0 18px 40px #392b1a20;transform:translateY(-4px)}
 .card a.open{text-decoration:none;display:block}
 .card .body{padding:18px 18px 8px}.card .foot{padding:0 18px 18px;margin-top:auto}
 .price{font-weight:700}.price small{font-weight:400;color:var(--muted)}
 .dots{display:flex;gap:6px;margin:8px 0}
 .dot{width:16px;height:16px;border-radius:50%;border:1px solid #0003;display:inline-block}
-.val{text-align:center}.val .ic{font-size:30px;color:var(--gold)}
+.val{text-align:center}.val .ic{font-size:30px;color:var(--gold);display:inline-block;transition:transform .5s}.val:hover .ic{transform:rotate(20deg) scale(1.2)}
+
 /* compare */
 .tbl-wrap{overflow-x:auto}
 table.cmp{width:100%;border-collapse:collapse;background:#fff;min-width:560px}
 .cmp th,.cmp td{padding:14px 16px;border:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px}
 .cmp thead th{background:var(--ink);color:#fff}.cmp td.us{background:#f6efe1;font-weight:500}
+
 /* product */
 .crumbs{font-size:14px;margin-bottom:24px;color:var(--muted)}.crumbs a{color:var(--muted)}
 .pgrid{display:grid;gap:32px}
 @media(min-width:860px){.pgrid{grid-template-columns:1fr 1fr;gap:56px}}
 .thumbs{display:flex;gap:10px;margin-top:10px}
-.thumb{border:2px solid transparent;padding:0;width:84px;background:none}.thumb[aria-pressed=true]{border-color:var(--gold)}
+.thumb{border:2px solid transparent;padding:0;width:84px;background:none;transition:border-color .25s,transform .25s}.thumb:hover{transform:translateY(-3px)}.thumb[aria-pressed=true]{border-color:var(--gold)}
+#gmain .media{animation:fadeIn .5s both}
 .swatches{display:flex;gap:12px;flex-wrap:wrap}
-.sw{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;padding:8px 14px;min-height:44px;font-size:14px}
+.sw{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;padding:8px 14px;min-height:44px;font-size:14px;transition:border-color .25s,transform .25s}
+.sw:hover{transform:translateY(-2px)}
 .sw[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .stepper{display:inline-flex;border:1px solid #bfb4a3;background:#fff}
-.stepper button{width:44px;height:46px;border:0;background:transparent;font-size:20px}
+.stepper button{width:44px;height:46px;border:0;background:transparent;font-size:20px;transition:background .2s}.stepper button:hover{background:var(--sand)}
 .stepper input{width:56px;text-align:center;border:0;font-weight:700;-moz-appearance:textfield}
 .box{background:var(--sand);padding:18px 20px;font-size:14px;line-height:1.7}
 .preview{border:1px dashed var(--gold);padding:10px 14px;margin-top:8px;font-size:14px;background:#fffdf8}
 details.acc{border-bottom:1px solid var(--line)}
 details.acc summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:700;display:flex;justify-content:space-between;gap:12px}
 details.acc summary::-webkit-details-marker{display:none}
-details.acc summary:after{content:"+";font-size:22px;font-weight:400}details.acc[open] summary:after{content:"−"}
-details.acc .ans{padding:0 0 20px}
+details.acc summary:after{content:"+";font-size:22px;font-weight:400;transition:transform .3s}details.acc[open] summary:after{content:"−"}
+details.acc .ans{padding:0 0 20px}details.acc[open] .ans{animation:fadeIn .4s both}
+
 /* cart / checkout */
 .cl{display:grid;gap:28px}@media(min-width:960px){.cl{grid-template-columns:1fr 360px;gap:40px}}
 .row{display:grid;grid-template-columns:88px 1fr auto;gap:16px;background:#fff;border:1px solid var(--line);padding:14px;margin-bottom:14px;align-items:start}
 .row .t{font-weight:700}.row .opt{font-size:14px;color:var(--muted)}
 .linkbtn{border:0;background:none;text-decoration:underline;font-size:14px;padding:6px 0}
 .sum{background:var(--sand);padding:24px;height:fit-content;position:sticky;top:96px}
-.sum .ln{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:15px}
-.sum .tot{border-top:1px solid #cfc4b4;margin-top:8px;padding-top:12px;font-weight:700;font-size:17px}
-.steps{display:flex;gap:8px;margin:0 0 28px;padding:0;list-style:none;flex-wrap:wrap}
+.ln{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:15px}
+.ln.tot{border-top:1px solid #cfc4b4;margin-top:8px;padding-top:12px;font-weight:700;font-size:17px}
+.steps{display:flex;gap:8px 18px;margin:0 0 28px;padding:0;list-style:none;flex-wrap:wrap}
 .steps li{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
-.steps li b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--muted);font-size:13px}
+.steps li b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--muted);font-size:13px;transition:background .4s}
 .steps li.on{color:var(--ink);font-weight:700}.steps li.on b{background:var(--ink);color:#fff;border-color:var(--ink)}
 .steps li.done b{background:var(--ok);color:#fff;border-color:var(--ok)}
 .fgrid{display:grid;gap:18px}@media(min-width:640px){.fgrid{grid-template-columns:1fr 1fr}.fgrid .wide{grid-column:1/-1}}
 fieldset{border:1px solid var(--line);padding:18px;margin:0 0 22px;background:#fff}
 legend{font-weight:700;padding:0 8px}
-.opt-pay{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.opt-pay{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:border-color .25s,background .25s}
+.opt-pay:hover{border-color:var(--gold);background:#fffdf8}
 .opt-pay input{margin-top:5px}
 .notice{border-left:4px solid var(--gold);background:#fff;padding:14px 18px;font-size:14px;margin-bottom:24px}
-.err{color:var(--err);font-size:13px;margin-top:4px}
-.track{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}
-.track div{text-align:center;font-size:13px;padding-top:10px;border-top:4px solid #cfc4b4;color:var(--muted)}
-.track div.on{border-color:var(--ok);color:var(--ink);font-weight:700}
-/* blog / misc */
-.blog{background:#fff;border:1px solid var(--line)}.blog .b{padding:22px}.blog p+p{margin-top:12px}
+.err{color:var(--err);font-size:13px;margin-top:4px;animation:fadeIn .3s both}
+.oi{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;margin-bottom:10px}
+
+/* order confirmation + tracking */
+.okcheck{margin:6px 0 10px}
+.okcheck .c{stroke-dasharray:160;stroke-dashoffset:160;animation:draw .7s .1s ease forwards}
+.okcheck .t{stroke-dasharray:44;stroke-dashoffset:44;animation:draw .5s .7s ease forwards}
+.idtag{display:inline-block;background:var(--ink);color:#fff;padding:4px 14px;letter-spacing:.12em;font-weight:700;margin-left:6px}
+.badge{display:inline-flex;align-items:center;gap:10px;background:#fff6e4;border:1px solid #e3c98f;color:#6b4e1b;padding:6px 16px;font-weight:700;font-size:14px;border-radius:99px}
+.badge i{width:10px;height:10px;border-radius:50%;background:var(--gold);animation:pulse 1.8s infinite}
+.pbar{height:8px;background:#e4dccd;border-radius:99px;overflow:hidden;margin:20px 0 30px}
+.pbar i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--ok),var(--gold));border-radius:99px;animation:grow 1.4s cubic-bezier(.2,.7,.2,1) both}
+.tgrid{display:grid;gap:32px}@media(min-width:900px){.tgrid{grid-template-columns:1fr 1fr;gap:48px}}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:36px 1fr;gap:14px;position:relative;padding-bottom:26px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:17px;top:36px;bottom:0;width:2px;background:#d9d0bf}
+.tl li:last-child::before{display:none}
+.tl li.done::before{background:var(--ok)}
+.tl .mk{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:2px solid #cfc4b4;background:#fff;font-weight:700;font-size:14px;color:var(--muted)}
+.tl li.done .mk{background:var(--ok);border-color:var(--ok);color:#fff}
+.tl li.cur .mk{border-color:var(--gold);color:var(--gold);animation:pulse 1.8s infinite}
+.tl li:not(.done):not(.cur) b{color:var(--muted);font-weight:500}
+.tl small{color:var(--gold);font-weight:700;font-size:13px}
+.tl p{font-size:14px}
+
+/* misc */
 .stat{background:#fff;border:1px solid var(--line);padding:22px;text-align:center}.stat b{font-family:"Fraunces",serif;font-size:36px;display:block;color:var(--gold)}
 .ul{padding-left:20px;margin:12px 0}.ul li{margin:6px 0}
 .prose{max-width:820px}.prose h2{margin:36px 0 10px}.prose p{margin-bottom:14px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:14px 20px;z-index:90;display:none;gap:16px;align-items:center;max-width:calc(100% - 32px)}
-.toast.show{display:flex}.toast a{color:#fff;font-weight:700}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,24px);opacity:0;visibility:hidden;background:var(--ink);color:#fff;padding:14px 20px;z-index:90;display:flex;gap:16px;align-items:center;max-width:calc(100% - 32px);transition:opacity .35s,transform .35s,visibility .35s}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}.toast a{color:#fff;font-weight:700}
+
 /* footer */
 footer{background:#302920;color:#faf8f3;padding:56px 0 24px}
-footer a{color:#faf8f3;text-decoration:none;display:block;padding:5px 0;font-size:15px}footer a:hover{text-decoration:underline}
+footer a{color:#faf8f3;text-decoration:none;display:block;padding:5px 0;font-size:15px;transition:transform .25s}footer a:hover{text-decoration:underline;transform:translateX(4px)}
 .fgr{display:grid;gap:32px;padding-bottom:36px}@media(min-width:760px){.fgr{grid-template-columns:1.3fr 1fr 1fr 1fr}}
 footer h2{font-size:20px;margin-bottom:12px}.fine{border-top:1px solid #71685e;padding-top:18px;font-size:14px;color:#e0d6c7}.fine p{margin:4px 0}
-.view-anim{animation:rise .5s both}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 @media(max-width:560px){.row{grid-template-columns:72px 1fr}.row .sub{grid-column:2}.sec{padding:52px 0}}
 </style>
 </head>
@@ -150,19 +210,18 @@ footer h2{font-size:20px;margin-bottom:12px}.fine{border-top:1px solid #71685e;p
 
 <script>
 /* =====================================================================
-   1) IMAGES — fill in later. Put a file path (e.g. "images/img-06.jpg"),
-      a URL or a data: URI between the quotes. Empty = labelled placeholder.
+   1) IMAGES — put a file path (e.g. "img-02.jpg"), a URL or a data: URI
+      between the quotes. Empty = a labelled placeholder is shown.
       Open  index.html#/slots  to see the full list of slots.
    ===================================================================== */
 const IMAGES = {
   "IMG-01":"img-01.jpg", "IMG-02":"", "IMG-03":"", "IMG-04":"", "IMG-05":"",
-  "IMG-06":"", "IMG-07":"", "IMG-08":"",
-  "IMG-09":"", "IMG-10":"", "IMG-11":"",
-  "IMG-12":"", "IMG-13":"", "IMG-14":"",
-  "IMG-15":"", "IMG-16":"", "IMG-17":"",
-  "IMG-18":"", "IMG-19":"", "IMG-20":"",
-  "IMG-21":"", "IMG-22":"", "IMG-23":"", "IMG-24":"", "IMG-25":"",
-  "IMG-26":""
+  "IMG-06":"", "IMG-07":"",
+  "IMG-08":"", "IMG-09":"",
+  "IMG-10":"", "IMG-11":"",
+  "IMG-12":"", "IMG-13":"",
+  "IMG-14":"", "IMG-15":"", "IMG-16":"",
+  "IMG-17":""
 };
 /* id : [role, ratio, recommended size] */
 const SLOTS = {
@@ -173,51 +232,48 @@ const SLOTS = {
   "IMG-05":["HOME · Brand story photo","5:4","1200×960"],
   "IMG-06":["Classic Bracelet · Champagne gold (main + shop card)","1:1","1200×1200"],
   "IMG-07":["Classic Bracelet · Silver","1:1","1200×1200"],
-  "IMG-08":["Classic Bracelet · Close-up / detail","1:1","1200×1200"],
-  "IMG-09":["Personalized Bracelet · Champagne gold (main + shop card)","1:1","1200×1200"],
-  "IMG-10":["Personalized Bracelet · Silver","1:1","1200×1200"],
-  "IMG-11":["Personalized Bracelet · Close-up of wording","1:1","1200×1200"],
-  "IMG-12":["Necklace · Champagne gold (main + shop card)","1:1","1200×1200"],
-  "IMG-13":["Necklace · Silver","1:1","1200×1200"],
-  "IMG-14":["Necklace · Pendant close-up","1:1","1200×1200"],
-  "IMG-15":["Keychain · Champagne gold (main + shop card)","1:1","1200×1200"],
-  "IMG-16":["Keychain · Silver","1:1","1200×1200"],
-  "IMG-17":["Keychain · Tag close-up","1:1","1200×1200"],
-  "IMG-18":["Silicone Bracelet · Sand (main + shop card)","1:1","1200×1200"],
-  "IMG-19":["Silicone Bracelet · Espresso","1:1","1200×1200"],
-  "IMG-20":["Silicone Bracelet · Ivory","1:1","1200×1200"],
-  "IMG-21":["BLOG · Understanding Common Allergies","16:9","1280×720"],
-  "IMG-22":["BLOG · Why Allergy Awareness Matters","16:9","1280×720"],
-  "IMG-23":["BLOG · Everyday Challenges","16:9","1280×720"],
-  "IMG-24":["BLOG · How to Communicate Allergy Info","16:9","1280×720"],
-  "IMG-25":["BLOG · Identification Accessories","16:9","1280×720"],
-  "IMG-26":["ABOUT · Our Story main photo","5:4","1200×960"]
+  "IMG-08":["Personalized Bracelet · Champagne gold (main + shop card)","1:1","1200×1200"],
+  "IMG-09":["Personalized Bracelet · Silver","1:1","1200×1200"],
+  "IMG-10":["Necklace · Champagne gold (main + shop card)","1:1","1200×1200"],
+  "IMG-11":["Necklace · Silver","1:1","1200×1200"],
+  "IMG-12":["Keychain · Champagne gold (main + shop card)","1:1","1200×1200"],
+  "IMG-13":["Keychain · Silver","1:1","1200×1200"],
+  "IMG-14":["Silicone Bracelet · White (main + shop card)","1:1","1200×1200"],
+  "IMG-15":["Silicone Bracelet · Black","1:1","1200×1200"],
+  "IMG-16":["Silicone Bracelet · Purple","1:1","1200×1200"],
+  "IMG-17":["ABOUT · Our Story main photo","5:4","1200×960"]
 };
 
 /* =====================================================================
    2) STATE, HELPERS, TEXT
    ===================================================================== */
 const RATE = 25000; /* illustrative VND→USD rate for the currency switch */
+const load = (k,d)=>{try{const v=sessionStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const store = (k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let LANG = (()=>{try{const s=sessionStorage.getItem("al_lang");if(s)return s}catch(e){}return (navigator.language||"en").toLowerCase().startsWith("vi")?"vi":"en"})();
 let CUR = (()=>{try{return sessionStorage.getItem("al_cur")||"VND"}catch(e){return "VND"}})();
-let cart = (()=>{try{return JSON.parse(sessionStorage.getItem("al_cart")||"[]")}catch(e){return []}})();
+let cart = load("al_cart",[]);
+let orders = load("al_orders",{});
 const shop = {q:"",sort:"default",max:0};
-const co = {step:1,data:{},orderId:""};
+const co = {step:1,data:{},orderId:"",order:null};
+const PROV_OTHER = "__other";
 const $ = s=>document.querySelector(s);
 const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const li = ()=>LANG==="vi"?1:0;
 const tr = p=>p[li()];
-const save = ()=>{try{sessionStorage.setItem("al_cart",JSON.stringify(cart))}catch(e){}};
+const save = ()=>store("al_cart",cart);
+const saveOrders = ()=>store("al_orders",orders);
+const locale = ()=>LANG==="vi"?"vi-VN":"en-GB";
 
 function money(v){
   if(CUR==="USD")return "$"+(v/RATE).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
   return new Intl.NumberFormat("vi-VN").format(v)+" VND";
 }
 
-/* Short UI strings [EN, VI] */
+/* UI strings [EN, VI] */
 const D = {
   skip:["Skip to content","Chuyển đến nội dung"],
-  home:["Home","Trang chủ"],shop:["Shop","Cửa hàng"],blog:["Allergy Blog","Blog dị ứng"],about:["About Us","Về chúng tôi"],faq:["FAQ","Hỏi đáp"],contact:["Contact Us","Liên hệ"],cart:["Cart","Giỏ hàng"],
+  home:["Home","Trang chủ"],shop:["Shop","Cửa hàng"],about:["About Us","Về chúng tôi"],faq:["FAQ","Hỏi đáp"],contact:["Contact Us","Liên hệ"],track:["Track order","Theo dõi đơn"],cart:["Cart","Giỏ hàng"],
   menu:["Open menu","Mở menu"],lang:["Language","Ngôn ngữ"],curr:["Currency","Tiền tệ"],
   kicker:["Alert + Jewelry = ALLERY","Alert + Jewelry = ALLERY"],
   h1:["More than a bracelet: jewelry that speaks up about your allergy.","Hơn cả một chiếc vòng: trang sức lên tiếng giúp bạn về dị ứng."],
@@ -236,13 +292,13 @@ const D = {
     [["Price","Giá"],["About 1,000,000–1,800,000 VND, plus international shipping","Khoảng 1.000.000–1.800.000 VND, chưa gồm phí vận chuyển quốc tế"],["59,000–159,000 VND","59.000–159.000 VND"]],
     [["Language","Ngôn ngữ"],["English only","Chỉ tiếng Anh"],["English and Tiếng Việt","Tiếng Anh và tiếng Việt"]],
     [["Look","Kiểu dáng"],["Often bulky, sporty or clinical","Thường to bản, thể thao hoặc mang tính y tế"],["Minimal, made to match daily outfits","Tối giản, dễ phối với trang phục hằng ngày"]],
-    [["Delivery","Giao hàng"],["Shipped from abroad, up to 2–4 weeks","Gửi từ nước ngoài, có thể 2–4 tuần"],["Local delivery planned (demo only)","Dự kiến giao trong nước (chỉ minh họa)"]]
+    [["Delivery","Giao hàng"],["Shipped from abroad, up to 2–4 weeks","Gửi từ nước ngoài, có thể 2–4 tuần"],["Local delivery planned","Dự kiến giao hàng trong nước"]]
   ],
   cmpN:["ALLERY is an awareness accessory, not a medical ID. Competitor information was checked in November 2026.","ALLERY là phụ kiện nhắc nhở, không phải thẻ/vòng y tế. Thông tin đối thủ được kiểm tra vào tháng 11/2026."],
   howK:["Made personal","Cá nhân hóa"],howT:["Choose it. Make it yours. Share your awareness.","Chọn. Biến nó thành của bạn. Lan tỏa nhận thức."],
   how:[[["1. Choose a piece","1. Chọn sản phẩm"],["Bracelet, necklace or keychain. Prices are shown in VND or USD.","Vòng tay, dây chuyền hoặc móc khóa. Giá hiển thị bằng VND hoặc USD."]],
        [["2. Pick finish & wording","2. Chọn màu và nội dung"],["See each finish as a photo, then add short allergy wording where offered.","Xem ảnh từng màu, rồi thêm dòng chữ về dị ứng ngắn gọn nếu sản phẩm cho phép."]],
-       [["3. Review your test order","3. Xem lại đơn thử nghiệm"],["Delivery fee, payment method and order ID are shown before you finish.","Phí giao hàng, phương thức thanh toán và mã đơn được hiển thị trước khi hoàn tất."]]],
+       [["3. Place your order & track it","3. Đặt hàng và theo dõi"],["Choose your delivery city and payment method, then follow your order status step by step.","Chọn thành phố giao hàng và cách thanh toán, rồi theo dõi trạng thái đơn hàng từng bước."]]],
   safe:["These conceptual accessories are not a substitute for medical identification, professional advice, or emergency care.","Các phụ kiện mang tính ý tưởng này không thay thế thẻ/vòng y tế, tư vấn chuyên môn hoặc cấp cứu."],
   featK:["Considered favorites","Được yêu thích"],featT:["Featured products","Sản phẩm nổi bật"],
   exploreK:["Explore ALLERY","Khám phá ALLERY"],collection:["The Collection","Bộ sưu tập"],
@@ -252,38 +308,49 @@ const D = {
   maxP:["Max price","Giá tối đa"],anyP:["Any price","Mọi mức giá"],
   noRes:["No pieces match your search. Try another term or category.","Không có sản phẩm phù hợp. Hãy thử từ khóa hoặc danh mục khác."],
   results:["products","sản phẩm"],
-  view:["View details","Xem chi tiết"],addCart:["Add to cart","Thêm vào giỏ"],added:["Added to cart","Đã thêm vào giỏ"],viewCart:["View cart","Xem giỏ"],
-  back:["← Back to collection","← Quay lại bộ sưu tập"],finish:["Finish","Màu sắc"],color:["Color","Màu"],qty:["Quantity","Số lượng"],
+  addCart:["Add to cart","Thêm vào giỏ"],added:["Added to cart","Đã thêm vào giỏ"],viewCart:["View cart","Xem giỏ"],
+  finish:["Finish","Màu sắc"],color:["Color","Màu"],qty:["Quantity","Số lượng"],
   persL:["Personalized allergy wording (optional)","Nội dung dị ứng cá nhân hóa (không bắt buộc)"],
   persH:["Up to 40 characters. Use clear wording, e.g. “Peanut allergy”. Don’t add medical history.","Tối đa 40 ký tự. Dùng từ ngữ rõ ràng, ví dụ “Dị ứng đậu phộng”. Không ghi bệnh sử."],
   persPrev:["Preview","Xem trước"],persEmpty:["Your wording appears here","Nội dung của bạn sẽ hiện ở đây"],
-  delivT:["Delivery & payment (demo)","Giao hàng & thanh toán (minh họa)"],
-  delivP:["Illustrative delivery fee: 20,000 VND (Hanoi), 30,000 VND (HCMC, Hai Phong, Da Nang, Can Tho, Hue), 35,000 VND (other areas). Payment options: cash on delivery, bank transfer, e-wallet. Nothing is charged or shipped.","Phí giao hàng minh họa: 20.000 VND (Hà Nội), 30.000 VND (TP.HCM, Hải Phòng, Đà Nẵng, Cần Thơ, Huế), 35.000 VND (khu vực khác). Thanh toán: tiền mặt khi nhận hàng, chuyển khoản, ví điện tử. Không có khoản nào bị thu hoặc gửi hàng."],
+  delivT:["Delivery & payment","Giao hàng & thanh toán"],
+  delivP:["Delivery fee: 20,000 VND (Hanoi), 30,000 VND (HCMC, Hai Phong, Da Nang, Can Tho, Hue), 35,000 VND (other areas). Payment: cash on delivery, bank transfer or e-wallet.","Phí giao hàng: 20.000 VND (Hà Nội), 30.000 VND (TP.HCM, Hải Phòng, Đà Nẵng, Cần Thơ, Huế), 35.000 VND (khu vực khác). Thanh toán: tiền mặt khi nhận hàng, chuyển khoản hoặc ví điện tử."],
   details:["Details","Chi tiết"],care:["Care instructions","Hướng dẫn bảo quản"],related:["You may also like","Có thể bạn cũng thích"],
   illus:["illustrative price","giá minh họa"],
   yourSel:["Your selection","Lựa chọn của bạn"],cartTitle:["Your cart","Giỏ hàng của bạn"],cartEmpty:["Your cart is empty. Find a piece that speaks to you.","Giỏ hàng đang trống. Hãy chọn một sản phẩm bạn thích."],explore:["Explore the collection","Khám phá bộ sưu tập"],
-  remove:["Remove","Xóa"],each:["each","mỗi sản phẩm"],standard:["Standard option","Tùy chọn tiêu chuẩn"],wording:["Wording","Nội dung"],
-  summary:["Order summary","Tóm tắt đơn hàng"],sub:["Subtotal","Tạm tính"],shipping:["Delivery fee","Phí giao hàng"],total:["Illustrative total","Tổng minh họa"],
-  shipTbd:["Choose your city at checkout","Chọn thành phố khi thanh toán"],toCheckout:["Continue to test checkout","Tiếp tục thanh toán thử"],contShop:["Continue shopping","Tiếp tục mua sắm"],
-  coTitle:["Student-test checkout","Thanh toán thử nghiệm"],
-  coNotice:["Academic demonstration only. Products are conceptual and not sold. No payment-card details are collected, no payment is processed and no order is placed. Please use fictional contact and address details.","Chỉ mang tính minh họa học thuật. Sản phẩm là ý tưởng và không được bán. Không thu thông tin thẻ, không xử lý thanh toán và không đặt đơn thật. Vui lòng dùng thông tin liên hệ và địa chỉ giả định."],
-  st1:["Details","Thông tin"],st2:["Review","Xem lại"],st3:["Done","Hoàn tất"],
-  fContact:["Contact","Liên hệ"],fDeliv:["Delivery","Giao hàng"],fPay:["Payment method (demo)","Phương thức thanh toán (minh họa)"],fNote:["Order note","Ghi chú đơn hàng"],
+  remove:["Remove","Xóa"],each:["each","mỗi sản phẩm"],wording:["Wording","Nội dung"],
+  summary:["Order summary","Tóm tắt đơn hàng"],sub:["Subtotal","Tạm tính"],shipping:["Delivery fee","Phí giao hàng"],total:["Total","Tổng cộng"],
+  shipTbd:["Choose your city at checkout","Chọn thành phố khi thanh toán"],toCheckout:["Continue to checkout","Tiếp tục thanh toán"],contShop:["Continue shopping","Tiếp tục mua sắm"],
+  coTitle:["Checkout","Thanh toán"],
+  coNotice:["Student project: no real payment is taken. Please use fictional contact and address details.","Dự án sinh viên: không thu tiền thật. Vui lòng dùng thông tin liên hệ và địa chỉ giả định."],
+  st1:["Details","Thông tin"],st2:["Review","Xem lại"],st3:["Confirmed","Hoàn tất"],
+  fContact:["Contact","Liên hệ"],fDeliv:["Delivery","Giao hàng"],fPay:["Payment method","Phương thức thanh toán"],fNote:["Order note","Ghi chú đơn hàng"],
   name:["Full name","Họ và tên"],email:["Email address","Địa chỉ email"],phone:["Phone number","Số điện thoại"],city:["City / province","Tỉnh / thành phố"],cityPick:["Select a city","Chọn thành phố"],cityOther:["Other province / city","Tỉnh / thành phố khác"],cityOtherL:["Type your province / city","Nhập tỉnh / thành phố"],
   addr:["Delivery address","Địa chỉ giao hàng"],
-  payCod:["Cash on delivery","Tiền mặt khi nhận hàng"],payBank:["Bank transfer","Chuyển khoản ngân hàng"],payWallet:["E-wallet","Ví điện tử"],payNote:["Demo only. No account or card details are requested.","Chỉ minh họa. Không yêu cầu thông tin tài khoản hoặc thẻ."],
+  payCod:["Cash on delivery","Tiền mặt khi nhận hàng"],payBank:["Bank transfer","Chuyển khoản ngân hàng"],payWallet:["E-wallet","Ví điện tử"],payNote:["No card or account details are requested.","Không yêu cầu thông tin thẻ hoặc tài khoản."],
   noteL:["Allergy wording or note for the shop (optional)","Nội dung dị ứng hoặc ghi chú cho cửa hàng (không bắt buộc)"],noteH:["Use fictional or general wording only. Please don’t enter real medical details.","Chỉ dùng nội dung giả định hoặc chung chung. Vui lòng không nhập thông tin y tế thật."],
-  review:["Review test order","Xem lại đơn thử nghiệm"],finalRev:["Final order review","Xem lại đơn hàng"],orderId:["Test order ID","Mã đơn thử nghiệm"],
-  revDisc:["Completing this will not send an order, reserve products, arrange delivery or process a payment.","Hoàn tất sẽ không gửi đơn, giữ hàng, sắp xếp giao hàng hoặc xử lý thanh toán."],
-  complete:["Complete test demonstration","Hoàn tất thử nghiệm"],edit:["Edit details","Chỉnh sửa"],
-  doneT:["Test demonstration complete","Hoàn tất thử nghiệm"],doneP:["Thank you for exploring ALLERY. This was an academic checkout simulation: no real order was placed, no payment was taken and nothing will be shipped.","Cảm ơn bạn đã khám phá ALLERY. Đây chỉ là mô phỏng thanh toán học thuật: không có đơn thật, không thu tiền và không gửi hàng."],
-  trackT:["Order status (example of how tracking would look)","Trạng thái đơn hàng (ví dụ về cách theo dõi)"],
-  tr1:["Order placed","Đã đặt đơn"],tr2:["Preparing","Đang chuẩn bị"],tr3:["Shipped","Đang giao"],tr4:["Delivered","Đã giao"],
+  review:["Review order","Xem lại đơn hàng"],finalRev:["Review your order","Xem lại đơn hàng"],orderId:["Order ID","Mã đơn hàng"],
+  revDisc:["Please check your details before placing your order.","Vui lòng kiểm tra lại thông tin trước khi đặt hàng."],
+  placeOrder:["Place order","Đặt hàng"],edit:["Edit details","Chỉnh sửa"],
   required:["This field is required.","Trường này là bắt buộc."],
-  blogK:["Notes on awareness","Chia sẻ về nhận thức"],blogT:["Allergy awareness blog","Blog nhận thức về dị ứng"],
-  blogWhy:["Why this blog exists: ALLERY is about making allergy conversations easier. These short notes share general ideas for talking about allergies clearly and kindly.","Mục đích của blog: ALLERY muốn giúp các cuộc trò chuyện về dị ứng dễ dàng hơn. Những bài viết ngắn này chia sẻ ý tưởng chung để nói về dị ứng rõ ràng và tử tế."],
-  blogDisc:["General educational information only, not medical advice. For diagnosis, treatment or emergency planning, consult a qualified healthcare professional.","Chỉ là thông tin giáo dục chung, không phải lời khuyên y tế. Để chẩn đoán, điều trị hoặc lập kế hoạch cấp cứu, hãy hỏi chuyên gia y tế."],
-  readMore:["Read more","Đọc thêm"],
+  thanks:["Thank you for your order!","Cảm ơn bạn đã đặt hàng!"],
+  thanksP:["Your order has been placed. Keep your order ID to follow its progress.","Đơn hàng của bạn đã được đặt. Hãy giữ mã đơn hàng để theo dõi tiến trình."],
+  trackBtn:["Track my order","Theo dõi đơn hàng"],
+  ordItems:["Items","Sản phẩm"],ordShipTo:["Delivery to","Giao đến"],ordPay:["Payment","Thanh toán"],
+  trkTitle:["Track your order","Theo dõi đơn hàng"],
+  trkIntro:["Enter your order ID to see where your order is right now.","Nhập mã đơn hàng để xem đơn hàng của bạn đang ở bước nào."],
+  trkBtn:["Track","Theo dõi"],
+  trkNone:["We couldn’t find that order in this browser session. Please check the ID and try again.","Không tìm thấy đơn hàng này trong phiên trình duyệt hiện tại. Vui lòng kiểm tra lại mã và thử lại."],
+  trkRecent:["Your recent orders","Đơn hàng gần đây của bạn"],
+  trkNow:["Preparing your order","Đang chuẩn bị hàng"],trkEst:["Estimated delivery","Dự kiến giao hàng"],trkInProg:["In progress","Đang thực hiện"],
+  tl:[
+    [["Order placed","Đã đặt hàng"],["We received your order.","Chúng tôi đã nhận được đơn hàng của bạn."]],
+    [["Order confirmed","Đã xác nhận đơn hàng"],["Your order details and payment method are confirmed.","Thông tin đơn hàng và phương thức thanh toán đã được xác nhận."]],
+    [["Preparing your order","Đang chuẩn bị hàng"],["Our team is checking and packing your items with care.","Nhóm của chúng tôi đang kiểm tra và đóng gói sản phẩm cho bạn."]],
+    [["Handed to the courier","Đã bàn giao cho shipper"],["Your parcel will be handed over to the delivery courier.","Kiện hàng sẽ được bàn giao cho shipper."]],
+    [["Out for delivery","Đang giao hàng"],["The courier is on the way to your address.","Shipper đang trên đường giao hàng đến địa chỉ của bạn."]],
+    [["Delivered","Đã giao hàng"],["Your order has arrived. Enjoy your ALLERY piece!","Đơn hàng đã đến tay bạn. Chúc bạn yêu thích món đồ ALLERY!"]]
+  ],
   aboutK:["Alert + Jewelry","Alert + Jewelry"],ourStory:["Our story","Câu chuyện của chúng tôi"],tagline:["Wear Your Story. Share Your Awareness.","Mang câu chuyện của bạn. Lan tỏa nhận thức."],
   nameMeans:["The name ALLERY comes from two words: Alert + Jewelry.","Cái tên ALLERY đến từ hai từ: Alert (cảnh báo) + Jewelry (trang sức)."],
   storyH:["The story behind ALLERY","Câu chuyện đằng sau ALLERY"],
@@ -294,14 +361,14 @@ const D = {
   stat1:["students interviewed","sinh viên được phỏng vấn"],stat2:["testers tried the store (round 1)","người dùng thử cửa hàng (vòng 1)"],stat3:["people compared our post versions","người so sánh các phiên bản bài đăng"],stat4:["chose the question-style headline","chọn tiêu đề dạng câu hỏi"],
   resP:["Five of the eight students we interviewed were highly interested, and many said they already check ingredients or materials themselves. After testing the first version of this site, we changed the points below. Next step: retesting with new users.","Năm trong tám sinh viên được phỏng vấn rất quan tâm, và nhiều bạn cho biết đã tự kiểm tra thành phần hoặc chất liệu. Sau khi thử nghiệm phiên bản đầu của trang web, chúng tôi đã thay đổi các điểm dưới đây. Bước tiếp theo: thử nghiệm lại với người dùng mới."],
   changes:[
-    ["Every product now has its own photo, plus one photo per finish and a close-up.","Mỗi sản phẩm có ảnh riêng, kèm ảnh cho từng màu và ảnh cận cảnh."],
-    ["Choosing a finish changes the photo you see.","Chọn màu sẽ đổi ảnh hiển thị."],
+    ["Every product now has its own photos, and choosing a finish changes the photo you see.","Mỗi sản phẩm có ảnh riêng, và chọn màu sẽ đổi ảnh hiển thị."],
     ["Delivery fee shown on product pages, in the cart and at checkout.","Phí giao hàng hiển thị ở trang sản phẩm, giỏ hàng và thanh toán."],
-    ["Checkout has a city dropdown, payment methods, an order note and an order ID.","Thanh toán có danh sách thành phố, phương thức thanh toán, ghi chú đơn và mã đơn."],
+    ["Checkout has a city dropdown, payment methods, an order note, an order confirmation and an order ID.","Thanh toán có danh sách thành phố, phương thức thanh toán, ghi chú đơn, xác nhận đơn hàng và mã đơn."],
+    ["Order tracking shows each step from order placed to delivered.","Theo dõi đơn hàng hiển thị từng bước từ lúc đặt hàng đến khi giao xong."],
     ["Cart and checkout show product thumbnails.","Giỏ hàng và thanh toán hiển thị ảnh sản phẩm."],
     ["Full English and Vietnamese versions, plus VND / USD prices.","Có bản tiếng Anh và tiếng Việt đầy đủ, cùng giá VND / USD."],
-    ["Sticky menu, larger logo, one consistent font pair, and a fixed light theme for better contrast.","Menu cố định, logo lớn hơn, một cặp phông chữ thống nhất và giao diện sáng cố định để dễ đọc."],
-    ["Shop has sorting and a price filter; the blog now explains its purpose.","Cửa hàng có sắp xếp và lọc giá; blog giải thích rõ mục đích."]
+    ["Sticky menu, larger logo, one consistent font pair, smooth animations and a fixed light theme for better contrast.","Menu cố định, logo lớn hơn, một cặp phông chữ thống nhất, hiệu ứng mượt và giao diện sáng cố định để dễ đọc."],
+    ["Shop has sorting and a price filter.","Cửa hàng có sắp xếp và lọc giá."]
   ],
   projNote:["Student project – E-Business, Hanoi University. The products are conceptual academic products and are not currently being sold.","Dự án sinh viên – E-Business, Đại học Hà Nội. Sản phẩm là sản phẩm học thuật mang tính ý tưởng và hiện chưa được bán."],
   faqT:["Frequently asked questions","Câu hỏi thường gặp"],custInfo:["Customer information","Thông tin khách hàng"],
@@ -310,7 +377,7 @@ const D = {
   subject:["Subject","Chủ đề"],message:["Message","Nội dung"],send:["Send message","Gửi tin nhắn"],sending:["Sending your message…","Đang gửi tin nhắn…"],
   sent:["Thank you. Your message has been saved to our project contact sheet.","Cảm ơn bạn. Tin nhắn đã được lưu vào bảng liên hệ của dự án."],
   sentFail:["Your message could not be sent. Please try again.","Không thể gửi tin nhắn. Vui lòng thử lại."],
-  sentDemo:["Demo mode: this page is not connected to a contact sheet, so your message was not sent.","Chế độ minh họa: trang chưa kết nối bảng liên hệ nên tin nhắn chưa được gửi."],
+  sentDemo:["This page is not connected to a contact sheet, so your message was not sent.","Trang chưa kết nối bảng liên hệ nên tin nhắn chưa được gửi."],
   fSupport:["Customer support","Hỗ trợ khách hàng"],fExplore:["Explore","Khám phá"],fConnect:["Connect","Kết nối"],
   fShip:["Shipping policy","Chính sách giao hàng"],fRet:["Returns & refund policy","Chính sách đổi trả & hoàn tiền"],fPriv:["Privacy policy","Chính sách bảo mật"],
   fMission:["Elegant design, meaningful conversations and a more personal approach to allergy awareness.","Thiết kế tinh tế, những cuộc trò chuyện ý nghĩa và cách tiếp cận cá nhân hơn về nhận thức dị ứng."],
@@ -321,75 +388,57 @@ const D = {
 };
 const T = k=>D[k][li()];
 
-/* Products. fin: [key, swatch colour, image slot]. extra: close-up slots. */
-const FIN = {gold:["Champagne gold","Vàng champagne"],silver:["Silver","Bạc"],sand:["Sand","Cát"],espresso:["Espresso","Nâu espresso"],ivory:["Ivory","Trắng ngà"]};
+/* Products. fin: [key, swatch colour, image slot] */
+const FIN = {gold:["Champagne gold","Vàng champagne"],silver:["Silver","Bạc"],white:["White","Trắng"],black:["Black","Đen"],purple:["Purple","Tím"]};
 const P = {
   classic:{cat:"bracelets",price:99000,pers:false,
-    fin:[["gold","#c9a96e","IMG-06"],["silver","#c8cbd0","IMG-07"]],extra:["IMG-08"],
+    fin:[["gold","#c9a96e","IMG-06"],["silver","#c8cbd0","IMG-07"]],
     name:["Classic Allergy Alert Bracelet","Vòng tay cảnh báo dị ứng Classic"],
     short:["An understated everyday bracelet with an allergy-awareness message.","Vòng tay tinh tế dùng hằng ngày, kèm thông điệp nhắc nhở về dị ứng."],
     desc:["A refined everyday bracelet concept that pairs an understated look with visible allergy-awareness wording. It helps start conversations; it does not provide medical protection.","Mẫu vòng tay thanh lịch dùng hằng ngày, kết hợp vẻ ngoài tinh tế với dòng chữ nhắc nhở về dị ứng. Sản phẩm giúp mở lời, không cung cấp bảo vệ y tế."],
     spec:["Concept material: polished stainless steel. Adjustable wrist fit about 16–19 cm. Finishes: champagne gold or silver. Fixed awareness wording; no custom engraving.","Chất liệu dự kiến: thép không gỉ đánh bóng. Chu vi cổ tay điều chỉnh khoảng 16–19 cm. Màu: vàng champagne hoặc bạc. Nội dung cố định; không khắc tùy chỉnh."],
     care:["Wipe gently with a soft dry cloth. Keep away from harsh chemicals and store separately when not worn.","Lau nhẹ bằng khăn mềm khô. Tránh hóa chất mạnh và cất riêng khi không đeo."]},
   personalized:{cat:"bracelets",price:129000,pers:true,
-    fin:[["gold","#c9a96e","IMG-09"],["silver","#c8cbd0","IMG-10"]],extra:["IMG-11"],
+    fin:[["gold","#c9a96e","IMG-08"],["silver","#c8cbd0","IMG-09"]],
     name:["Personalized Allergy Alert Bracelet","Vòng tay dị ứng cá nhân hóa"],
     short:["A bracelet with space for your own short allergy wording.","Vòng tay có chỗ cho dòng chữ dị ứng ngắn của riêng bạn."],
     desc:["A customizable bracelet concept for a short allergy-awareness message. Choose wording that is easy to understand; personalization is shown for academic testing only.","Mẫu vòng tay tùy chỉnh cho một thông điệp ngắn về dị ứng. Hãy chọn nội dung dễ hiểu; tính năng cá nhân hóa chỉ để thử nghiệm học thuật."],
     spec:["Concept material: polished stainless steel. Adjustable wrist fit about 16–19 cm. Finishes: champagne gold or silver. Personalization: up to 40 characters.","Chất liệu dự kiến: thép không gỉ đánh bóng. Chu vi cổ tay điều chỉnh khoảng 16–19 cm. Màu: vàng champagne hoặc bạc. Cá nhân hóa: tối đa 40 ký tự."],
     care:["Clean with a soft cloth and avoid prolonged contact with water, perfume and cleaning products.","Lau bằng khăn mềm và tránh tiếp xúc lâu với nước, nước hoa, chất tẩy rửa."],ph:["E.g. Peanut allergy","VD: Dị ứng đậu phộng"]},
   necklace:{cat:"necklaces",price:159000,pers:true,
-    fin:[["gold","#c9a96e","IMG-12"],["silver","#c8cbd0","IMG-13"]],extra:["IMG-14"],
+    fin:[["gold","#c9a96e","IMG-10"],["silver","#c8cbd0","IMG-11"]],
     name:["Minimalist Allergy Alert Necklace","Dây chuyền dị ứng tối giản"],
     short:["A delicate pendant designed for personal, wearable awareness.","Mặt dây chuyền thanh mảnh cho thông điệp cá nhân, đeo được hằng ngày."],
     desc:["A delicate necklace concept with a subtle pendant for personal allergy-awareness wording, meaningful without compromising a minimal look.","Mẫu dây chuyền thanh mảnh với mặt dây kín đáo cho nội dung dị ứng cá nhân, ý nghĩa mà vẫn giữ nét tối giản."],
     spec:["Concept material: polished stainless steel pendant and chain. Chain about 45 cm plus 5 cm extender. Finishes: champagne gold or silver. Personalization: up to 40 characters.","Chất liệu dự kiến: mặt dây và dây thép không gỉ đánh bóng. Dây dài khoảng 45 cm cộng 5 cm nối dài. Màu: vàng champagne hoặc bạc. Cá nhân hóa: tối đa 40 ký tự."],
     care:["Store the chain flat to avoid tangles. Polish gently with a soft cloth and avoid moisture and chemicals.","Cất dây nằm phẳng để tránh rối. Lau nhẹ bằng khăn mềm, tránh ẩm và hóa chất."],ph:["E.g. Shellfish allergy","VD: Dị ứng hải sản có vỏ"]},
   keychain:{cat:"keychains",price:59000,pers:false,
-    fin:[["gold","#c9a96e","IMG-15"],["silver","#c8cbd0","IMG-16"]],extra:["IMG-17"],
+    fin:[["gold","#c9a96e","IMG-12"],["silver","#c8cbd0","IMG-13"]],
     name:["Allergy Awareness Keychain","Móc khóa nhắc nhở dị ứng"],
     short:["A compact accessory that keeps an awareness message close at hand.","Phụ kiện nhỏ gọn giữ thông điệp nhắc nhở luôn bên bạn."],
     desc:["A compact keychain concept that carries an allergy-awareness message alongside everyday essentials. It is not a medical identification device.","Mẫu móc khóa nhỏ gọn mang thông điệp nhắc nhở về dị ứng cùng đồ dùng hằng ngày. Đây không phải thiết bị nhận diện y tế."],
     spec:["Concept material: polished metal tag and split ring. Tag about 4 cm long. Finishes: champagne gold or silver. Fixed awareness wording; no custom engraving.","Chất liệu dự kiến: thẻ kim loại đánh bóng và vòng khuyên. Thẻ dài khoảng 4 cm. Màu: vàng champagne hoặc bạc. Nội dung cố định; không khắc tùy chỉnh."],
     care:["Wipe with a soft cloth. Avoid abrasive surfaces to help preserve the finish.","Lau bằng khăn mềm. Tránh bề mặt thô ráp để giữ lớp hoàn thiện."]},
-  silicone:{cat:"bracelets",price:89000,pers:false,
-    fin:[["sand","#d8c7a8","IMG-18"],["espresso","#4a3a2c","IMG-19"],["ivory","#f4eee2","IMG-20"]],extra:[],
+  silicone:{cat:"bracelets",price:89000,pers:false,colorWord:true,
+    fin:[["white","#f6f6f2","IMG-14"],["black","#1f1f1f","IMG-15"],["purple","#7b4fa3","IMG-16"]],
     name:["Silicone Allergy Alert Bracelet","Vòng tay silicone cảnh báo dị ứng"],
     short:["A comfortable, minimal everyday awareness bracelet.","Vòng tay thoải mái, tối giản dùng hằng ngày."],
     desc:["A flexible, lightweight bracelet concept for casual daily wear, with a simple allergy-awareness message.","Mẫu vòng tay mềm, nhẹ cho trang phục thường ngày, kèm thông điệp nhắc nhở về dị ứng đơn giản."],
-    spec:["Concept material: flexible silicone. Wrist circumference about 18 cm. Colors: sand, espresso or ivory. Fixed awareness wording; no custom engraving.","Chất liệu dự kiến: silicone dẻo. Chu vi cổ tay khoảng 18 cm. Màu: cát, nâu espresso hoặc trắng ngà. Nội dung cố định; không khắc tùy chỉnh."],
+    spec:["Concept material: flexible silicone. Wrist circumference about 18 cm. Colors: white, black or purple. Fixed awareness wording; no custom engraving.","Chất liệu dự kiến: silicone dẻo. Chu vi cổ tay khoảng 18 cm. Màu: trắng, đen hoặc tím. Nội dung cố định; không khắc tùy chỉnh."],
     care:["Wash gently with mild soap and water, rinse and let it dry fully. Avoid excessive heat.","Rửa nhẹ bằng xà phòng dịu và nước, xả sạch và để khô hoàn toàn. Tránh nhiệt độ quá cao."]}
 };
 const IDS = Object.keys(P);
-const CITIES = [["Hà Nội","Hà Nội",20000],["TP. Hồ Chí Minh","TP. Hồ Chí Minh",30000],["Hải Phòng","Hải Phòng",30000],["Đà Nẵng","Đà Nẵng",30000],["Cần Thơ","Cần Thơ",30000],["Huế","Huế",30000],["__other","__other",35000]];
-const cityFee = c=>{const f=CITIES.find(x=>x[0]===c);return f?f[2]:null};
-
-/* Blog posts */
-const BLOG = [
-  {img:"IMG-21",t:["Understanding common allergies","Hiểu về các loại dị ứng thường gặp"],
-   s:["Allergies can involve foods, medicines, insect stings and environmental triggers.","Dị ứng có thể liên quan đến thực phẩm, thuốc, côn trùng đốt và các tác nhân từ môi trường."],
-   b:["Experiences vary a lot between individuals. Two people with the same type of allergy may react very differently.","Mỗi người trải nghiệm dị ứng rất khác nhau. Hai người cùng loại dị ứng vẫn có thể phản ứng khác nhau."],c:["Clear information and advice from a qualified clinician matter more than assumptions or online guesses.","Thông tin rõ ràng và lời khuyên từ chuyên gia y tế quan trọng hơn các phỏng đoán."]},
-  {img:"IMG-22",t:["Why allergy awareness matters","Vì sao nhận thức về dị ứng quan trọng"],
-   s:["Awareness encourages considerate questions and respect for individual needs.","Nhận thức giúp mọi người đặt câu hỏi tinh tế và tôn trọng nhu cầu của từng người."],
-   b:["At home, at work and in shared spaces, a little awareness leads to clearer ingredient conversations.","Ở nhà, nơi làm việc hay không gian chung, một chút hiểu biết giúp trao đổi về thành phần rõ ràng hơn."],c:["It also helps people with allergies feel less alone when they need to speak up.","Điều đó cũng giúp người bị dị ứng bớt cảm giác một mình khi cần lên tiếng."]},
-  {img:"IMG-23",t:["Everyday challenges for people living with allergies","Những khó khăn hằng ngày của người bị dị ứng"],
-   s:["Dining out, travelling and visiting new places can mean repeating the same explanation.","Đi ăn ngoài, du lịch hay đến nơi mới có thể phải giải thích lặp đi lặp lại."],
-   b:["Asking about ingredients and sharing needs in advance helps others understand the situation.","Hỏi về thành phần và chia sẻ nhu cầu từ trước giúp người khác hiểu tình huống."],c:["Small visual reminders can make that first conversation easier to start.","Những nhắc nhở nhỏ dễ thấy có thể giúp mở đầu cuộc trò chuyện dễ hơn."]},
-  {img:"IMG-24",t:["How to communicate allergy information","Cách truyền đạt thông tin về dị ứng"],
-   s:["Use clear, specific language and check that the other person understands.","Dùng ngôn ngữ rõ ràng, cụ thể và kiểm tra xem người đối diện đã hiểu chưa."],
-   b:["Name the allergen, say how serious it is for you, and ask the person to repeat it back if it matters.","Nêu rõ tác nhân gây dị ứng, mức độ quan trọng với bạn và nhờ người đối diện nhắc lại nếu cần."],c:["Follow an individual plan developed with your healthcare professional.","Hãy làm theo kế hoạch riêng được xây dựng cùng chuyên gia y tế của bạn."]},
-  {img:"IMG-25",t:["The importance of allergy identification accessories","Vai trò của phụ kiện nhận diện dị ứng"],
-   s:["An accessory may help start a conversation or make information more visible.","Phụ kiện có thể giúp mở đầu cuộc trò chuyện hoặc làm thông tin dễ thấy hơn."],
-   b:["It must not be relied upon to prevent a reaction or diagnose an allergy.","Không nên dựa vào phụ kiện để ngăn phản ứng hoặc chẩn đoán dị ứng."],c:["It does not replace recognized medical identification, professional advice or emergency care.","Nó không thay thế thẻ/vòng y tế được công nhận, tư vấn chuyên môn hay cấp cứu."]}
-];
+const CITIES = [["Hà Nội",20000],["TP. Hồ Chí Minh",30000],["Hải Phòng",30000],["Đà Nẵng",30000],["Cần Thơ",30000],["Huế",30000],[PROV_OTHER,35000]];
+const cityFee = c=>{const f=CITIES.find(x=>x[0]===c);return f?f[1]:null};
 
 const FAQ = [
   [["What is ALLERY?","ALLERY là gì?"],["ALLERY is a conceptual jewelry and allergy-awareness brand created for an E-Business student project at Hanoi University. The name combines “Alert” and “Jewelry”. Products are not currently sold.","ALLERY là thương hiệu trang sức và nhận thức dị ứng mang tính ý tưởng, thực hiện cho dự án môn E-Business tại Đại học Hà Nội. Tên gọi kết hợp “Alert” và “Jewelry”. Sản phẩm hiện chưa được bán."]],
   [["Is ALLERY a medical ID?","ALLERY có phải thẻ/vòng y tế không?"],["No. Our accessories are awareness pieces. They do not prevent reactions, diagnose allergies or replace medical identification or emergency care.","Không. Phụ kiện của chúng tôi chỉ nhằm nhắc nhở. Chúng không ngăn phản ứng, không chẩn đoán dị ứng và không thay thế thẻ/vòng y tế hoặc cấp cứu."]],
-  [["Can I personalize my bracelet or necklace?","Tôi có thể cá nhân hóa vòng tay hoặc dây chuyền không?"],["The Personalized Bracelet and the Minimalist Necklace include an optional wording field (up to 40 characters) with a live preview. No physical engraving takes place in this student test.","Vòng tay cá nhân hóa và dây chuyền tối giản có ô nhập nội dung tùy chọn (tối đa 40 ký tự) kèm xem trước. Không có khắc thật trong bài thử nghiệm sinh viên này."]],
+  [["Can I personalize my bracelet or necklace?","Tôi có thể cá nhân hóa vòng tay hoặc dây chuyền không?"],["The Personalized Bracelet and the Minimalist Necklace include an optional wording field (up to 40 characters) with a live preview.","Vòng tay cá nhân hóa và dây chuyền tối giản có ô nhập nội dung tùy chọn (tối đa 40 ký tự) kèm xem trước."]],
   [["What materials are used?","Sản phẩm làm từ chất liệu gì?"],["The proposed designs use polished stainless steel for metal pieces and flexible silicone for the silicone bracelet. These are concept specifications, not verified details of manufactured goods.","Thiết kế đề xuất dùng thép không gỉ đánh bóng cho sản phẩm kim loại và silicone dẻo cho vòng silicone. Đây là thông số ý tưởng, chưa phải thông tin của sản phẩm đã sản xuất."]],
   [["How do I choose the right size?","Làm sao chọn kích cỡ phù hợp?"],["Compare your wrist or preferred necklace length with the approximate dimensions on each product page. Because products are conceptual, sizing cannot be confirmed by a physical fitting.","Hãy so chu vi cổ tay hoặc độ dài dây chuyền bạn thích với kích thước gần đúng trên từng trang sản phẩm. Vì là sản phẩm ý tưởng nên chưa thể xác nhận bằng thử trực tiếp."]],
-  [["What are the delivery fee and payment options?","Phí giao hàng và các cách thanh toán là gì?"],["In the demo, the delivery fee is shown by city: 20,000 VND for Hanoi, 30,000 VND for major cities and 35,000 VND elsewhere. You can pick cash on delivery, bank transfer or e-wallet. Nothing is charged or shipped.","Trong bản demo, phí giao hàng hiển thị theo thành phố: 20.000 VND cho Hà Nội, 30.000 VND cho các thành phố lớn và 35.000 VND cho nơi khác. Bạn có thể chọn tiền mặt khi nhận hàng, chuyển khoản hoặc ví điện tử. Không có khoản nào bị thu hoặc gửi hàng."]],
+  [["What are the delivery fee and payment options?","Phí giao hàng và các cách thanh toán là gì?"],["The delivery fee is shown by city: 20,000 VND for Hanoi, 30,000 VND for major cities and 35,000 VND elsewhere. You can pick cash on delivery, bank transfer or e-wallet.","Phí giao hàng hiển thị theo thành phố: 20.000 VND cho Hà Nội, 30.000 VND cho các thành phố lớn và 35.000 VND cho nơi khác. Bạn có thể chọn tiền mặt khi nhận hàng, chuyển khoản hoặc ví điện tử."]],
+  [["How do I track my order?","Làm sao theo dõi đơn hàng?"],["After placing an order you receive an order ID. Open Track order, enter the ID and you will see each step from order placed to delivered.","Sau khi đặt hàng bạn sẽ nhận được mã đơn hàng. Mở mục Theo dõi đơn, nhập mã và bạn sẽ thấy từng bước từ lúc đặt hàng đến khi giao xong."]],
   [["How should I care for my jewelry?","Bảo quản trang sức như thế nào?"],["Wipe metal pieces with a soft cloth and avoid harsh chemicals. For silicone, use mild soap and water and let it dry fully. See each product page for details.","Lau sản phẩm kim loại bằng khăn mềm và tránh hóa chất mạnh. Với silicone, dùng xà phòng dịu và nước rồi để khô hoàn toàn. Xem chi tiết trên từng trang sản phẩm."]],
   [["How can I contact ALLERY?","Làm sao liên hệ ALLERY?"],["Use the Contact Us page to send a message to the student project team. The social links lead to platform homepages, not official ALLERY accounts.","Hãy dùng trang Liên hệ để gửi tin nhắn cho nhóm dự án sinh viên. Các liên kết mạng xã hội dẫn đến trang chủ nền tảng, không phải tài khoản ALLERY chính thức."]]
 ];
@@ -404,16 +453,16 @@ const STORY = [
 ];
 
 const POL = {
-  shipping:{t:["Shipping & delivery policy","Chính sách giao hàng"],i:["Student-project information only. ALLERY products are conceptual and not currently sold, so no orders are processed and no deliveries are arranged.","Chỉ là thông tin của dự án sinh viên. Sản phẩm ALLERY mang tính ý tưởng và hiện chưa được bán, nên không có đơn nào được xử lý và không có giao hàng."],
-   s:[[["Order processing","Xử lý đơn hàng"],["The checkout is an on-screen academic demonstration. Completing it creates a test order ID only; it does not create a real order or trigger fulfillment.","Thanh toán chỉ là minh họa học thuật trên màn hình. Hoàn tất chỉ tạo mã đơn thử nghiệm; không tạo đơn thật hay kích hoạt xử lý giao hàng."]],
-      [["Illustrative delivery fees","Phí giao hàng minh họa"],["Hanoi: 20,000 VND. Ho Chi Minh City, Hai Phong, Da Nang, Can Tho, Hue: 30,000 VND. Other provinces and cities: 35,000 VND. These fees are examples; no fee is actually charged.","Hà Nội: 20.000 VND. TP.HCM, Hải Phòng, Đà Nẵng, Cần Thơ, Huế: 30.000 VND. Các tỉnh/thành khác: 35.000 VND. Đây là mức phí ví dụ; thực tế không thu khoản nào."]],
-      [["Estimated delivery times","Thời gian giao hàng dự kiến"],["No real delivery estimate exists because physical products and a delivery service have not been established. Any future delivery time must be published before real purchases are accepted.","Chưa có thời gian giao hàng thật vì chưa có sản phẩm vật lý và dịch vụ giao hàng. Mọi thời gian giao hàng trong tương lai phải được công bố trước khi nhận đơn thật."]]]},
-  returns:{t:["Returns & refund policy","Chính sách đổi trả & hoàn tiền"],i:["Student-project information only. Because products are conceptual and no payments or deliveries occur, there are no real purchases to return or refund.","Chỉ là thông tin của dự án sinh viên. Vì sản phẩm mang tính ý tưởng và không có thanh toán hay giao hàng, nên không có giao dịch thật để đổi trả hoặc hoàn tiền."],
-   s:[[["Eligibility","Điều kiện"],["The test checkout does not result in a sale, so return eligibility and product-condition rules do not apply.","Thanh toán thử không tạo ra giao dịch bán hàng, nên các điều kiện đổi trả và tình trạng sản phẩm không áp dụng."]],
+  shipping:{t:["Shipping & delivery policy","Chính sách giao hàng"],i:["Student-project information only. ALLERY products are conceptual and not currently sold, so no real deliveries are arranged.","Chỉ là thông tin của dự án sinh viên. Sản phẩm ALLERY mang tính ý tưởng và hiện chưa được bán, nên không có giao hàng thật."],
+   s:[[["Order processing","Xử lý đơn hàng"],["Orders placed on this site follow the steps shown on the Track order page. Because the products are conceptual, no real fulfillment takes place.","Đơn hàng đặt trên trang này đi theo các bước hiển thị ở trang Theo dõi đơn. Vì sản phẩm mang tính ý tưởng nên không có xử lý giao hàng thật."]],
+      [["Delivery fees","Phí giao hàng"],["Hanoi: 20,000 VND. Ho Chi Minh City, Hai Phong, Da Nang, Can Tho, Hue: 30,000 VND. Other provinces and cities: 35,000 VND. These fees are illustrative.","Hà Nội: 20.000 VND. TP.HCM, Hải Phòng, Đà Nẵng, Cần Thơ, Huế: 30.000 VND. Các tỉnh/thành khác: 35.000 VND. Các mức phí này mang tính minh họa."]],
+      [["Estimated delivery times","Thời gian giao hàng dự kiến"],["Estimates shown at order confirmation are illustrative: about 2–3 days for Hanoi, 3–4 days for major cities and 4–6 days elsewhere. Any real delivery time must be published before real purchases are accepted.","Thời gian dự kiến hiển thị khi xác nhận đơn mang tính minh họa: khoảng 2–3 ngày cho Hà Nội, 3–4 ngày cho các thành phố lớn và 4–6 ngày cho nơi khác. Mọi thời gian giao hàng thật phải được công bố trước khi nhận đơn thật."]]]},
+  returns:{t:["Returns & refund policy","Chính sách đổi trả & hoàn tiền"],i:["Student-project information only. Because products are conceptual and no real payments or deliveries occur, there are no real purchases to return or refund.","Chỉ là thông tin của dự án sinh viên. Vì sản phẩm mang tính ý tưởng và không có thanh toán hay giao hàng thật, nên không có giao dịch thật để đổi trả hoặc hoàn tiền."],
+   s:[[["Eligibility","Điều kiện"],["Orders on this site do not result in a real sale, so return eligibility and product-condition rules do not apply.","Đơn hàng trên trang này không tạo ra giao dịch bán hàng thật, nên các điều kiện đổi trả và tình trạng sản phẩm không áp dụng."]],
       [["How to request help","Cách yêu cầu hỗ trợ"],["If you have a question about the project or believe you submitted information in error, use the Contact Us form. Do not send a physical product.","Nếu có câu hỏi về dự án hoặc nghĩ rằng mình đã nhập thông tin nhầm, hãy dùng biểu mẫu Liên hệ. Vui lòng không gửi sản phẩm vật lý."]],
-      [["Refunds","Hoàn tiền"],["No payment is accepted or processed, so there is nothing to refund. A future live store would need to publish return periods, conditions and refund steps before accepting orders.","Không có khoản thanh toán nào được nhận hoặc xử lý nên không có gì để hoàn. Một cửa hàng thật trong tương lai cần công bố thời hạn, điều kiện và quy trình hoàn tiền trước khi nhận đơn."]]]},
-  privacy:{t:["Privacy policy","Chính sách bảo mật"],i:["This academic website collects contact-form information so the student project team can receive and respond to messages. The checkout is a local demonstration only.","Trang web học thuật này thu thập thông tin từ biểu mẫu liên hệ để nhóm dự án nhận và trả lời tin nhắn. Phần thanh toán chỉ là minh họa trên thiết bị của bạn."],
-   s:[[["Information collected","Thông tin được thu thập"],["When you submit the contact form, we save your name, email, subject, message and submission time to a sheet linked to this project. Checkout details (name, phone, address, city, note) are used only to show an on-screen review and are not submitted or saved. The cart is kept only in your browser session.","Khi gửi biểu mẫu liên hệ, chúng tôi lưu họ tên, email, chủ đề, nội dung và thời gian gửi vào một bảng liên kết với dự án. Thông tin thanh toán (tên, điện thoại, địa chỉ, thành phố, ghi chú) chỉ dùng để hiển thị bản xem lại trên màn hình và không được gửi hay lưu. Giỏ hàng chỉ được giữ trong phiên trình duyệt của bạn."]],
+      [["Refunds","Hoàn tiền"],["No real payment is accepted or processed, so there is nothing to refund. A future live store would need to publish return periods, conditions and refund steps before accepting orders.","Không có khoản thanh toán thật nào được nhận hoặc xử lý nên không có gì để hoàn. Một cửa hàng thật trong tương lai cần công bố thời hạn, điều kiện và quy trình hoàn tiền trước khi nhận đơn."]]]},
+  privacy:{t:["Privacy policy","Chính sách bảo mật"],i:["This academic website collects contact-form information so the student project team can receive and respond to messages.","Trang web học thuật này thu thập thông tin từ biểu mẫu liên hệ để nhóm dự án nhận và trả lời tin nhắn."],
+   s:[[["Information collected","Thông tin được thu thập"],["When you submit the contact form, we save your name, email, subject, message and submission time to a sheet linked to this project. Checkout details (name, phone, address, city, note), your cart and your order summary are kept only in your own browser session and are not sent to us.","Khi gửi biểu mẫu liên hệ, chúng tôi lưu họ tên, email, chủ đề, nội dung và thời gian gửi vào một bảng liên kết với dự án. Thông tin thanh toán (tên, điện thoại, địa chỉ, thành phố, ghi chú), giỏ hàng và tóm tắt đơn hàng chỉ được giữ trong phiên trình duyệt của bạn và không được gửi cho chúng tôi."]],
       [["How information is used","Cách sử dụng thông tin"],["Contact messages are used to review and respond to project enquiries. Previous submissions are not shown to visitors. Please avoid including sensitive medical details, payment information or other sensitive personal data.","Tin nhắn liên hệ được dùng để xem xét và trả lời câu hỏi về dự án. Các tin nhắn trước đó không hiển thị cho khách. Vui lòng không đưa thông tin y tế nhạy cảm, thông tin thanh toán hoặc dữ liệu cá nhân nhạy cảm khác."]],
       [["Access and questions","Truy cập và câu hỏi"],["Entries are stored in the project’s sheet rather than shown publicly. For questions about information you submitted, use the Contact Us form. As this is an academic project, do not assume commercial support or retention arrangements are in place.","Các mục được lưu trong bảng của dự án và không hiển thị công khai. Nếu có câu hỏi về thông tin đã gửi, hãy dùng biểu mẫu Liên hệ. Vì đây là dự án học thuật, đừng cho rằng đã có hỗ trợ thương mại hay chính sách lưu trữ."]]]}
 };
@@ -429,7 +478,7 @@ function media(id,alt,cls){
 }
 const pname = id=>tr(P[id].name);
 const finLabel = k=>tr(FIN[k]);
-function productImages(id){const p=P[id];return [...p.fin.map(f=>f[2]),...p.extra]}
+const productImages = id=>P[id].fin.map(f=>f[2]);
 function card(id){
   const p=P[id];
   return `<article class="card"><a class="open" href="#/product/${id}" aria-label="${esc(pname(id))}">${media(p.fin[0][2],pname(id))}
@@ -438,13 +487,34 @@ function card(id){
     <p class="price">${money(p.price)}</p></div></a>
     <div class="foot"><button class="btn sm full" data-add="${id}">${T("addCart")}</button></div></article>`;
 }
-function shipFeeHint(){return LANG==="vi"?"Phí giao hàng từ 20.000 VND (tính theo thành phố khi thanh toán)":"Delivery fee from 20,000 VND (set by city at checkout)"}
-function cartCount(){return cart.reduce((n,x)=>n+x.qty,0)}
-function subtotal(){return cart.reduce((n,x)=>n+P[x.id].price*x.qty,0)}
-function fee(){const f=cityFee(co.data.city);return f==null?null:f}
+const shipFeeHint = ()=>LANG==="vi"?"Phí giao hàng từ 20.000 VND (tính theo thành phố khi thanh toán)":"Delivery fee from 20,000 VND (set by city at checkout)";
+const cartCount = ()=>cart.reduce((n,x)=>n+x.qty,0);
+const subtotal = ()=>cart.reduce((n,x)=>n+P[x.id].price*x.qty,0);
+const fee = ()=>{const f=cityFee(co.data.city);return f==null?null:f};
+const fmtDT = d=>d.toLocaleString(locale(),{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+function eta(o){
+  const f=cityFee(o.data.city),a=f===20000?2:f===30000?3:4,b=a+(f===35000?2:1);
+  const d1=new Date(o.t+a*864e5),d2=new Date(o.t+b*864e5);
+  return d1.toLocaleDateString(locale(),{day:"numeric",month:"short"})+" – "+d2.toLocaleDateString(locale(),{day:"numeric",month:"short",year:"numeric"});
+}
+function stepsHtml(cur){
+  return `<ol class="steps" aria-label="Steps">${[1,2,3].map(n=>`<li class="${cur===n?"on":cur>n?"done":""}"><b>${cur>n||cur===3?"✓":n}</b>${T("st"+n)}</li>`).join("")}</ol>`;
+}
+function itemImg(x){const p=P[x.id];const f=p.fin.find(f=>f[0]===x.fin)||p.fin[0];return media(f[2],pname(x.id),"sm")}
+function orderBlock(o){
+  const city=o.data.city===PROV_OTHER?o.data.cityOther:o.data.city;
+  const pay={cod:T("payCod"),bank:T("payBank"),wallet:T("payWallet")}[o.data.pay];
+  return `<div class="box" style="padding:24px"><h3 style="margin-bottom:14px">${T("ordItems")}</h3>
+    ${o.items.map(x=>`<div class="oi"><div>${itemImg(x)}</div><div style="font-size:14px"><b>${esc(pname(x.id))}</b> × ${x.qty}<br><span class="muted">${esc(finLabel(x.fin))}${x.w?" · "+esc(x.w):""}</span></div><span>${money(P[x.id].price*x.qty)}</span></div>`).join("")}
+    <div class="ln" style="border-top:1px solid #cfc4b4;margin-top:8px;padding-top:12px"><span>${T("sub")}</span><span>${money(o.sub)}</span></div>
+    <div class="ln"><span>${T("shipping")}</span><span>${money(o.ship)}</span></div>
+    <div class="ln tot"><span>${T("total")}</span><span>${money(o.total)}</span></div>
+    <h3 style="margin:22px 0 6px">${T("ordShipTo")}</h3><p style="font-size:15px">${esc(o.data.name)} · ${esc(o.data.phone)}<br>${esc(o.data.addr)}, ${esc(city)}</p>
+    <h3 style="margin:18px 0 6px">${T("ordPay")}</h3><p style="font-size:15px">${pay}</p></div>`;
+}
 
 /* header / footer */
-const NAV=[["home","home"],["shop","shop"],["blog","blog"],["about","about"],["faq","faq"],["contact","contact"]];
+const NAV=[["home","home"],["shop","shop"],["about","about"],["faq","faq"],["contact","contact"],["track","track"]];
 function renderChrome(){
   const cur=parse().r;
   $("#skip").textContent=T("skip");
@@ -460,7 +530,7 @@ function renderChrome(){
     <nav class="mnav" id="mnav" aria-label="Mobile">${links}</nav>`;
   $("#ftr").innerHTML=`<div class="wrap"><div class="fgr">
     <div><div class="logo" style="font-size:30px">ALLERY</div><p style="margin:10px 0">${T("tagline")}</p><p style="font-size:14px;color:#e0d6c7">${T("fMission")}</p></div>
-    <div><h2>${T("fExplore")}</h2>${["home","shop","blog","about"].map(r=>`<a href="#/${r}">${T(r)}</a>`).join("")}</div>
+    <div><h2>${T("fExplore")}</h2>${["home","shop","about","track"].map(r=>`<a href="#/${r}">${T(r)}</a>`).join("")}</div>
     <div><h2>${T("fSupport")}</h2><a href="#/faq">${T("faq")}</a><a href="#/contact">${T("contact")}</a><a href="#/shipping">${T("fShip")}</a><a href="#/returns">${T("fRet")}</a><a href="#/privacy">${T("fPriv")}</a></div>
     <div><h2>${T("fConnect")}</h2><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a><p style="font-size:14px;color:#e0d6c7;margin-top:8px">${T("fSocialN")}</p></div></div>
     <div class="fine"><p>${T("projNote")}</p><p>${T("fPrices")}</p><p>${T("fSafe")}</p><p>© 2026 ALLERY. Academic project concept.</p></div></div>`;
@@ -514,7 +584,7 @@ function fillShop(){
   const g=$("#grid");if(!g)return;const cat=g.dataset.cat;
   let ids=IDS.filter(id=>(cat==="all"||P[id].cat===cat)&&(!shop.max||P[id].price<=shop.max)&&(!shop.q||(pname(id)+" "+tr(P[id].short)).toLowerCase().includes(shop.q.toLowerCase())));
   if(shop.sort==="asc")ids.sort((a,b)=>P[a].price-P[b].price);if(shop.sort==="desc")ids.sort((a,b)=>P[b].price-P[a].price);
-  g.innerHTML=ids.map(card).join("");$("#nores").hidden=ids.length>0;$("#count").textContent=ids.length+" "+T("results");
+  g.innerHTML=ids.map(card).join("");$("#nores").hidden=ids.length>0;$("#count").textContent=ids.length+" "+T("results");reveal();
 }
 function afterShop(){
   $("#sort").value=shop.sort;$("#max").value=String(shop.max);
@@ -537,7 +607,7 @@ V.product=(id)=>{
   <div><p class="eyebrow">${T(p.cat)}</p><h1 style="margin-bottom:10px">${esc(pname(id))}</h1>
     <p class="price" style="font-size:20px;margin-bottom:6px">${money(p.price)} <small>· ${T("illus")}</small></p><p class="hint" style="margin:0 0 20px">${shipFeeHint()}</p>
     <p style="margin-bottom:24px">${tr(p.desc)}</p>
-    <div style="margin-bottom:20px"><div class="l" id="fl">${p.fin[0][0]==="sand"?T("color"):T("finish")}: <span id="fname" style="font-weight:400">${esc(finLabel(p.fin[0][0]))}</span></div><div class="swatches" role="group" aria-labelledby="fl">${swatches}</div></div>
+    <div style="margin-bottom:20px"><div class="l" id="fl">${p.colorWord?T("color"):T("finish")}: <span id="fname" style="font-weight:400">${esc(finLabel(p.fin[0][0]))}</span></div><div class="swatches" role="group" aria-labelledby="fl">${swatches}</div></div>
     ${pers}
     <div style="margin-bottom:20px"><label class="l" for="qty">${T("qty")}</label><div class="stepper"><button type="button" data-step="-1" aria-label="−">−</button><input id="qty" type="number" min="1" max="99" value="1" inputmode="numeric"><button type="button" data-step="1" aria-label="+">+</button></div></div>
     <button class="btn dark full" id="addp" style="margin-bottom:18px">${T("addCart")}</button>
@@ -546,30 +616,30 @@ V.product=(id)=>{
   </div></div>
   <div style="border-top:1px solid var(--line);margin-top:56px;padding-top:40px"><h2 style="margin-bottom:24px">${T("related")}</h2><div class="g3">${related.map(card).join("")}</div></div></div></section>`;
 };
-let galIdx=0;
 function setGal(i){
-  const id=curProd,imgs=productImages(id);galIdx=i;$("#gmain").innerHTML=media(imgs[i],pname(id));
+  const id=curProd,imgs=productImages(id);$("#gmain").innerHTML=media(imgs[i],pname(id));
   document.querySelectorAll("[data-gal]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.gal)===i)));
-  const nf=P[id].fin.length;if(i<nf){document.querySelectorAll("[data-sw]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.sw)===i)));$("#fname").textContent=finLabel(P[id].fin[i][0])}
+  document.querySelectorAll("[data-sw]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.sw)===i)));
+  $("#fname").textContent=finLabel(P[id].fin[i][0]);
 }
+function popBtn(el){el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")}
 function afterProduct(){
   const pw=$("#pw");if(pw)pw.addEventListener("input",()=>{$("#cc").textContent=pw.value.length+"/40";const pv=$("#pv");pv.textContent=pw.value.trim()||T("persEmpty");pv.className=pw.value.trim()?"":"muted";pv.style.fontWeight=pw.value.trim()?"700":""});
   $("#qty").addEventListener("change",e=>{e.target.value=Math.max(1,Math.min(99,Number(e.target.value)||1))});
-  $("#addp").addEventListener("click",()=>{
+  $("#addp").addEventListener("click",e=>{
     const p=P[curProd],sw=document.querySelector("[data-sw][aria-pressed=true]"),fi=sw?Number(sw.dataset.sw):0;
-    addItem(curProd,p.fin[fi][0],pw?pw.value.trim():"",Number($("#qty").value)||1,true);
+    popBtn(e.currentTarget);addItem(curProd,p.fin[fi][0],pw?pw.value.trim():"",Number($("#qty").value)||1);
   });
-  galIdx=0;
 }
 
-function addItem(id,fin,wording,qty,go){
+function addItem(id,fin,wording,qty){
   qty=Math.max(1,Math.min(99,qty));const ex=cart.find(x=>x.id===id&&x.fin===fin&&x.w===wording);
   if(ex)ex.qty=Math.min(99,ex.qty+qty);else cart.push({id,fin,w:wording,qty});
-  save();renderChrome();toast(T("added")+": "+pname(id),true);
+  save();renderChrome();const b=document.querySelector(".cartlink b");if(b)b.classList.add("bump");
+  toast(T("added")+": "+pname(id),true);
 }
 let tt;function toast(msg,link){const t=$("#toast");t.innerHTML=`<span>${esc(msg)}</span>${link?`<a href="#/cart">${T("viewCart")}</a>`:""}`;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),3800)}
 
-function itemImg(x){const p=P[x.id];const f=p.fin.find(f=>f[0]===x.fin)||p.fin[0];return media(f[2],pname(x.id),"sm")}
 V.cart=()=>{
   if(!cart.length)return `<section class="sec view-anim"><div class="wrap"><p class="eyebrow">${T("yourSel")}</p><h1 style="margin-bottom:20px">${T("cartTitle")}</h1><p style="margin-bottom:24px">${T("cartEmpty")}</p><a class="btn" href="#/shop">${T("explore")}</a></div></section>`;
   return `<section class="sec view-anim"><div class="wrap"><p class="eyebrow">${T("yourSel")}</p><h1 style="margin-bottom:28px">${T("cartTitle")}</h1><div class="cl"><div>
@@ -583,16 +653,20 @@ V.cart=()=>{
     <p class="hint">${shipFeeHint()}</p><a class="btn dark full" style="margin:16px 0 10px" href="#/checkout">${T("toCheckout")}</a><a class="btn full" href="#/shop">${T("contShop")}</a></aside></div></div></section>`;
 };
 
-const PROV_OTHER="__other";
+function confirmView(o){
+  return `<section class="sec view-anim"><div class="wrap" style="max-width:900px">${stepsHtml(3)}
+    <div class="okcheck"><svg viewBox="0 0 52 52" width="76" height="76" aria-hidden="true"><circle class="c" cx="26" cy="26" r="24" fill="none" stroke="#2f6b3f" stroke-width="3"/><path class="t" d="M14 27l8 8 16-17" fill="none" stroke="#2f6b3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h1 style="margin-bottom:10px">${T("thanks")}</h1><p class="muted" style="margin-bottom:18px">${T("thanksP")}</p>
+    <p style="margin-bottom:6px"><b>${T("orderId")}:</b><span class="idtag">${esc(o.id)}</span></p>
+    <p style="margin-bottom:24px"><b>${T("trkEst")}:</b> ${eta(o)}</p>
+    ${orderBlock(o)}
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn dark" href="#/track/${esc(o.id)}">${T("trackBtn")}</a><a class="btn" href="#/shop">${T("contShop")}</a></div></div></section>`;
+}
 V.checkout=()=>{
-  if(!cart.length&&co.step!==3)return V.cart();
-  const steps=`<ol class="steps" aria-label="Steps">${[1,2,3].map(n=>`<li class="${co.step===n?"on":co.step>n?"done":""}"><b>${co.step>n?"✓":n}</b>${T("st"+n)}</li>`).join("")}</ol>`;
-  if(co.step===3)return `<section class="sec view-anim"><div class="wrap prose">${steps}<div class="box" style="padding:28px"><h2 style="margin-bottom:12px">${T("doneT")}</h2>
-    <p style="margin-bottom:6px"><b>${T("orderId")}:</b> ${esc(co.orderId)}</p><p style="margin-bottom:16px">${T("doneP")}</p>
-    <p><b>${T("trackT")}</b></p><div class="track"><div class="on">✓ ${T("tr1")}</div><div>${T("tr2")}</div><div>${T("tr3")}</div><div>${T("tr4")}</div></div>
-    <a class="btn dark" href="#/shop">${T("contShop")}</a></div></div></section>`;
+  if(co.step===3&&co.order)return confirmView(co.order);
+  if(!cart.length)return V.cart();
   const d=co.data;
-  const side=`<aside class="sum"><h2 style="margin-bottom:14px">${T("yourSel")}</h2>${cart.map(x=>`<div style="display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;margin-bottom:10px"><div>${itemImg(x)}</div><div style="font-size:14px">${esc(pname(x.id))} × ${x.qty}<br><span class="muted">${esc(finLabel(x.fin))}${x.w?" · "+esc(x.w):""}</span></div><span style="font-size:14px">${money(P[x.id].price*x.qty)}</span></div>`).join("")}
+  const side=`<aside class="sum"><h2 style="margin-bottom:14px">${T("yourSel")}</h2>${cart.map(x=>`<div class="oi"><div>${itemImg(x)}</div><div style="font-size:14px">${esc(pname(x.id))} × ${x.qty}<br><span class="muted">${esc(finLabel(x.fin))}${x.w?" · "+esc(x.w):""}</span></div><span style="font-size:14px">${money(P[x.id].price*x.qty)}</span></div>`).join("")}
     <div class="ln" style="border-top:1px solid #cfc4b4;margin-top:8px;padding-top:12px"><span>${T("sub")}</span><span>${money(subtotal())}</span></div>
     <div class="ln"><span>${T("shipping")}</span><span id="sfee">${fee()==null?"—":money(fee())}</span></div>
     <div class="ln tot"><span>${T("total")}</span><span id="stot">${money(subtotal()+(fee()||0))}</span></div></aside>`;
@@ -600,13 +674,13 @@ V.checkout=()=>{
     const cityName=d.city===PROV_OTHER?d.cityOther:d.city;
     const payName={cod:T("payCod"),bank:T("payBank"),wallet:T("payWallet")}[d.pay];
     const rows=[[T("orderId"),co.orderId],[T("name"),d.name],[T("email"),d.email],[T("phone"),d.phone],[T("addr"),d.addr+", "+cityName],[T("fPay"),payName],[T("fNote"),d.note||"—"],[T("sub"),money(subtotal())],[T("shipping"),money(fee())],[T("total"),money(subtotal()+fee())]];
-    return `<section class="sec view-anim"><div class="wrap">${steps}<div class="cl"><div class="box" style="padding:28px"><h2 style="margin-bottom:12px">${T("finalRev")}</h2><p style="margin-bottom:16px">${T("revDisc")}</p>
+    return `<section class="sec view-anim"><div class="wrap">${stepsHtml(2)}<div class="cl"><div class="box" style="padding:28px"><h2 style="margin-bottom:12px">${T("finalRev")}</h2><p style="margin-bottom:16px">${T("revDisc")}</p>
       ${rows.map(r=>`<p style="padding:4px 0"><strong>${r[0]}:</strong> ${esc(r[1])}</p>`).join("")}
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><button class="btn dark" id="finish">${T("complete")}</button><button class="btn" id="editco">${T("edit")}</button></div></div>${side}</div></div></section>`;
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><button class="btn dark" id="finish">${T("placeOrder")}</button><button class="btn" id="editco">${T("edit")}</button></div></div>${side}</div></div></section>`;
   }
-  const cityOpts=`<option value="">${T("cityPick")}</option>`+CITIES.map(c=>`<option value="${c[0]}" ${d.city===c[0]?"selected":""}>${c[0]===PROV_OTHER?T("cityOther"):c[0]} (${money(c[2])})</option>`).join("");
+  const cityOpts=`<option value="">${T("cityPick")}</option>`+CITIES.map(c=>`<option value="${c[0]}" ${d.city===c[0]?"selected":""}>${c[0]===PROV_OTHER?T("cityOther"):c[0]} (${money(c[1])})</option>`).join("");
   const pay=(v,l)=>`<label class="opt-pay"><input type="radio" name="pay" value="${v}" ${(d.pay||"cod")===v?"checked":""}><span>${l}</span></label>`;
-  return `<section class="sec view-anim"><div class="wrap"><h1 style="margin-bottom:14px">${T("coTitle")}</h1><p class="notice">${T("coNotice")}</p>${steps}
+  return `<section class="sec view-anim"><div class="wrap"><h1 style="margin-bottom:14px">${T("coTitle")}</h1><p class="notice">${T("coNotice")}</p>${stepsHtml(1)}
   <div class="cl"><form id="coform" novalidate>
     <fieldset><legend>${T("fContact")}</legend><div class="fgrid">
       <div><label class="l" for="c-name">${T("name")}</label><input id="c-name" class="field" required autocomplete="name" value="${esc(d.name||"")}"></div>
@@ -630,25 +704,51 @@ function afterCheckout(){
       need.forEach(id=>{const el=$("#"+id);const bad=!el.value.trim()||(el.type==="email"&&!el.checkValidity());if(bad){ok=false;first=first||el;const m=document.createElement("div");m.className="err";m.textContent=T("required");el.parentNode.appendChild(m);el.setAttribute("aria-invalid","true")}else el.removeAttribute("aria-invalid")});
       if(!ok){first.focus();return}
       co.data={name:$("#c-name").value.trim(),email:$("#c-email").value.trim(),phone:$("#c-phone").value.trim(),city:$("#c-city").value,cityOther:$("#c-other").value.trim(),addr:$("#c-addr").value.trim(),pay:f.querySelector("input[name=pay]:checked").value,note:$("#c-note").value.trim()};
-      co.orderId="ALR-"+Date.now().toString().slice(-6);co.step=2;render();window.scrollTo(0,0);
+      co.orderId="ALR-"+Math.floor(100000+Math.random()*900000);co.step=2;render();window.scrollTo(0,0);
     });
   }
-  const fin=$("#finish");if(fin)fin.addEventListener("click",()=>{cart=[];save();co.step=3;renderChrome();render();window.scrollTo(0,0)});
+  const fin=$("#finish");if(fin)fin.addEventListener("click",()=>{
+    const sub=subtotal(),ship=fee();
+    const o={id:co.orderId,items:cart.map(x=>({...x})),data:{...co.data},sub:sub,ship:ship,total:sub+ship,t:Date.now()};
+    orders[o.id]=o;saveOrders();cart=[];save();co.order=o;co.step=3;renderChrome();render();window.scrollTo(0,0);
+  });
   const ed=$("#editco");if(ed)ed.addEventListener("click",()=>{co.step=1;render()});
 }
 
-V.about=()=>`<section class="sec alt view-anim"><div class="wrap g2"><div><p class="eyebrow">${T("aboutK")}</p><h1 style="margin-bottom:16px">${T("ourStory")}</h1><p class="serif" style="font-size:22px;margin-bottom:12px">${T("tagline")}</p><p class="muted">${T("nameMeans")}</p></div>${media("IMG-26","")}</div></section>
+/* Order tracking */
+function timeline(o){
+  const cur=2,n=D.tl.length;
+  const times=[fmtDT(new Date(o.t)),fmtDT(new Date(o.t+60000)),T("trkInProg"),"","",""];
+  return `<div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="${n-1}" aria-valuenow="${cur}"><i style="--w:${Math.round(cur/(n-1)*100)}%"></i></div>
+  <ol class="tl">${D.tl.map((s,i)=>`<li class="${i<cur?"done":i===cur?"cur":""}"><span class="mk">${i<cur?"✓":i+1}</span><div><b>${tr(s[0])}</b><p class="muted">${tr(s[1])}</p>${times[i]?`<small>${times[i]}</small>`:""}</div></li>`).join("")}</ol>`;
+}
+V.track=(rawId)=>{
+  const id=decodeURIComponent(rawId||"").trim().toUpperCase();
+  const o=id?orders[id]:null;
+  const ids=Object.keys(orders).reverse();
+  const form=`<form id="tform" style="display:flex;gap:12px;flex-wrap:wrap;max-width:560px;margin:20px 0"><div style="flex:1;min-width:200px"><label class="l" for="tid">${T("orderId")}</label><input id="tid" class="field" placeholder="ALR-123456" value="${esc(id)}" autocomplete="off"></div><div style="align-self:end"><button class="btn dark" type="submit">${T("trkBtn")}</button></div></form>`;
+  if(!o){
+    return `<section class="sec view-anim"><div class="wrap"><p class="eyebrow">${T("custInfo")}</p><h1 style="margin-bottom:10px">${T("trkTitle")}</h1><p class="muted">${T("trkIntro")}</p>${form}
+      ${id?`<p class="notice err" style="color:var(--err)">${T("trkNone")}</p>`:""}
+      ${ids.length?`<h2 style="font-size:22px;margin:28px 0 12px">${T("trkRecent")}</h2><div class="chips">${ids.map(i=>`<a class="chip" href="#/track/${esc(i)}">${esc(i)}</a>`).join("")}</div>`:""}</div></section>`;
+  }
+  return `<section class="sec view-anim"><div class="wrap"><p class="eyebrow">${T("trkTitle")}</p>
+    <div style="display:flex;gap:14px 24px;flex-wrap:wrap;align-items:center;margin-bottom:6px"><h1>${T("orderId")}: ${esc(o.id)}</h1><span class="badge"><i></i>${T("trkNow")}</span></div>
+    <p class="muted"><b>${T("trkEst")}:</b> ${eta(o)}</p>
+    <div class="tgrid" style="margin-top:8px"><div>${timeline(o)}</div><div>${orderBlock(o)}</div></div>
+    <div style="margin-top:36px;border-top:1px solid var(--line);padding-top:8px">${form}</div></div></section>`;
+};
+function afterTrack(){
+  const f=$("#tform");if(f)f.addEventListener("submit",e=>{e.preventDefault();const v=$("#tid").value.trim().toUpperCase();if(v)location.hash="#/track/"+encodeURIComponent(v);else render()});
+}
+
+V.about=()=>`<section class="sec alt view-anim"><div class="wrap g2"><div><p class="eyebrow">${T("aboutK")}</p><h1 style="margin-bottom:16px">${T("ourStory")}</h1><p class="serif" style="font-size:22px;margin-bottom:12px">${T("tagline")}</p><p class="muted">${T("nameMeans")}</p></div>${media("IMG-17","")}</div></section>
 <section class="sec"><div class="wrap prose"><h2 style="margin-bottom:20px">${T("storyH")}</h2>${STORY.map(s=>`<p class="muted" style="margin-bottom:18px">${tr(s)}</p>`).join("")}</div></section>
 <section class="sec alt" style="padding-top:56px;padding-bottom:56px"><div class="wrap g3">${[["mission","missionP"],["vision","visionP"],["values","valuesP"]].map(([h,p])=>`<article class="box" style="background:#fff;padding:28px"><h2 style="font-size:24px;margin-bottom:12px">${T(h)}</h2><p>${T(p)}</p></article>`).join("")}</div></section>
 <section class="sec"><div class="wrap"><p class="eyebrow center">${T("resK")}</p><h2 class="center" style="margin-bottom:28px">${T("resT")}</h2>
   <div class="g3" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><div class="stat"><b>8</b>${T("stat1")}</div><div class="stat"><b>11</b>${T("stat2")}</div><div class="stat"><b>14</b>${T("stat3")}</div><div class="stat"><b>8/14</b>${T("stat4")}</div></div>
   <p class="prose" style="margin:28px auto 12px">${T("resP")}</p><ul class="ul prose" style="margin:0 auto">${D.changes.map(c=>`<li>${tr(c)}</li>`).join("")}</ul></div></section>
 <section class="wrap" style="padding-bottom:56px"><p style="border-top:1px solid var(--line);padding-top:20px">${T("projNote")}</p></section>`;
-
-V.blog=()=>`<section class="sec view-anim"><div class="wrap"><p class="eyebrow">${T("blogK")}</p><h1 style="margin-bottom:16px">${T("blogT")}</h1>
-  <p class="notice" style="max-width:820px">${T("blogWhy")}</p><p class="muted" style="max-width:820px;margin-bottom:36px">${T("blogDisc")}</p>
-  <div class="g3" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">${BLOG.map(b=>`<article class="blog">${media(b.img,tr(b.t))}<div class="b"><h2 style="font-size:22px;margin-bottom:10px">${tr(b.t)}</h2><p>${tr(b.s)}</p>
-    <details class="acc" style="border:0"><summary style="padding:12px 0 6px;font-size:14px">${T("readMore")}</summary><div class="ans"><p>${tr(b.b)}</p><p>${tr(b.c)}</p></div></details></div></article>`).join("")}</div></div></section>`;
 
 V.faq=()=>`<section class="sec view-anim"><div class="wrap prose"><p class="eyebrow">${T("custInfo")}</p><h1 style="margin-bottom:28px">${T("faqT")}</h1>${FAQ.map(f=>`<details class="acc"><summary>${tr(f[0])}</summary><div class="ans">${tr(f[1])}</div></details>`).join("")}</div></section>`;
 
@@ -678,17 +778,34 @@ V.slots=()=>`<section class="sec"><div class="wrap"><h1 style="margin-bottom:12p
 V.notfound=()=>`<section class="sec"><div class="wrap center"><h1 style="margin-bottom:16px">${T("notFound")}</h1><a class="btn" href="#/home">${T("home")}</a></div></section>`;
 
 /* =====================================================================
-   5) ROUTER + EVENTS
+   5) SCROLL ANIMATIONS
+   ===================================================================== */
+const reduceMotion = window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+const io = (!reduceMotion&&"IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){const el=e.target;el.classList.add("in");io.unobserve(el);setTimeout(()=>el.classList.remove("rv","in"),1200)}
+}),{threshold:.12,rootMargin:"0px 0px -40px 0px"}):null;
+function reveal(){
+  if(!io)return;const cnt=new Map();
+  document.querySelectorAll("#main .card,#main .coll,#main .box,#main .stat,#main .val,#main .sec h2,#main .g2>.media,#main .tl li,#main fieldset,#main .oi").forEach(el=>{
+    if(el.dataset.rv||el.closest(".hero"))return;el.dataset.rv="1";
+    const p=el.parentElement,i=cnt.get(p)||0;cnt.set(p,i+1);
+    el.style.setProperty("--d",(i%4)*90+"ms");el.classList.add("rv");io.observe(el);
+  });
+}
+
+/* =====================================================================
+   6) ROUTER + EVENTS
    ===================================================================== */
 function parse(){const h=location.hash.replace(/^#\/?/,"");const [r,p]=h.split("/");return {r:r||"home",p}}
-const TITLES={home:"home",shop:"shop",blog:"blog",about:"about",faq:"faq",contact:"contact",cart:"cart"};
+const TITLES={home:"home",shop:"shop",about:"about",faq:"faq",contact:"contact",cart:"cart",track:"track"};
 function render(){
   const {r,p}=parse();const fn=V[r]||V.notfound;
   $("#main").innerHTML=fn(p);renderChrome();
-  if(r==="shop")afterShop();if(r==="product"&&P[p])afterProduct();if(r==="checkout")afterCheckout();if(r==="contact")afterContact();
+  if(r==="shop")afterShop();if(r==="product"&&P[p])afterProduct();if(r==="checkout")afterCheckout();if(r==="contact")afterContact();if(r==="track")afterTrack();
   document.documentElement.lang=LANG;
   const nm=r==="product"&&P[p]?pname(p):(TITLES[r]?T(TITLES[r]):(POL[r]?tr(POL[r].t):""));
   document.title=(nm?nm+" · ":"")+"ALLERY";
+  reveal();
 }
 window.addEventListener("hashchange",()=>{if(parse().r!=="checkout")co.step=1;render();window.scrollTo(0,0);$("#main").focus({preventScroll:true})});
 
@@ -698,7 +815,7 @@ document.addEventListener("click",e=>{
   if(el=t.closest("[data-cur]")){CUR=el.dataset.cur;try{sessionStorage.setItem("al_cur",CUR)}catch(_){}render();return}
   if(el=t.closest("#burger")){const m=$("#mnav"),o=m.classList.toggle("open");el.setAttribute("aria-expanded",String(o));return}
   if(t.closest("#mnav a")){$("#mnav").classList.remove("open")}
-  if(el=t.closest("[data-add]")){const id=el.dataset.add;addItem(id,P[id].fin[0][0],"",1,false);return}
+  if(el=t.closest("[data-add]")){const id=el.dataset.add;popBtn(el);addItem(id,P[id].fin[0][0],"",1);return}
   if(el=t.closest("[data-sw]")){setGal(Number(el.dataset.sw));return}
   if(el=t.closest("[data-gal]")){setGal(Number(el.dataset.gal));return}
   if(el=t.closest("[data-step]")){const q=$("#qty");q.value=Math.max(1,Math.min(99,(Number(q.value)||1)+Number(el.dataset.step)));return}
